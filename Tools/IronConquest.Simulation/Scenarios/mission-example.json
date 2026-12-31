@@ -1,0 +1,21 @@
+{
+  "name": "mission-example",
+  "players": 2,
+  "territories": [
+    {"id":"w1","continent":"west","cardType":"Infantry","neighbors":["w2","e1"]},
+    {"id":"w2","continent":"west","cardType":"Cavalry","neighbors":["w1","e2"]},
+    {"id":"e1","continent":"east","cardType":"Artillery","neighbors":["e2","w1"]},
+    {"id":"e2","continent":"east","cardType":"Infantry","neighbors":["e1","w2"]}
+  ],
+  "bonuses": {"west":2,"east":2},
+  "positions": [
+    {"territoryId":"w1","ownerId":"a","armies":9},
+    {"territoryId":"w2","ownerId":"a","armies":2},
+    {"territoryId":"e1","ownerId":"b","armies":5},
+    {"territoryId":"e2","ownerId":"b","armies":4}
+  ],
+  "missions": {
+    "a": {"kind":"territories","count":3,"minimumArmies":2},
+    "b": {"kind":"territories","count":3,"minimumArmies":2}
+  }
+}

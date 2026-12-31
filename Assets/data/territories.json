@@ -1,0 +1,762 @@
+{
+  "territories": [
+    {
+      "id": "alaska",
+      "displayName": "Alaska",
+      "continent": "NorthAmerica",
+      "color": "#ffff00",
+      "neighbors": [
+        "northwest_territory",
+        "alberta",
+        "kamchatka"
+      ],
+      "cardType": "Infantry",
+      "namePosition": {
+        "x": 0.083,
+        "y": 0.890
+      },
+      "armyPosition": {
+        "x": 0.081,
+        "y": 0.876
+      }
+    },
+    {
+      "id": "alberta",
+      "displayName": "Alberta",
+      "continent": "NorthAmerica",
+      "color": "#ffff30",
+      "neighbors": [
+        "alaska",
+        "northwest_territory",
+        "ontario",
+        "western_united_states"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.126,
+        "y": 0.822
+      },
+      "armyPosition": {
+        "x": 0.137,
+        "y": 0.800
+      }
+    },
+    {
+      "id": "central_america",
+      "displayName": "Mittelamerika",
+      "continent": "NorthAmerica",
+      "color": "#ffffbb",
+      "neighbors": [
+        "venecuela",
+        "eastern_united_states",
+        "western_united_states"
+      ],
+      "cardType": "Artillery",
+      "namePosition": {
+        "x": 0.137,
+        "y": 0.551
+      },
+      "armyPosition": {
+        "x": 0.123,
+        "y": 0.596
+      }
+    },
+    {
+      "id": "western_united_states",
+      "displayName": "Westküste",
+      "continent": "NorthAmerica",
+      "color": "#ffff60",
+      "neighbors": [
+        "eastern_united_states",
+        "ontario",
+        "alberta",
+        "central_america"
+      ],
+      "cardType": "Infantry",
+      "namePosition": {
+        "x": 0.121,
+        "y": 0.732
+      },
+      "armyPosition": {
+        "x": 0.116,
+        "y": 0.702
+      }
+    },
+    {
+      "id": "eastern_united_states",
+      "displayName": "Ostküste",
+      "continent": "NorthAmerica",
+      "color": "#ffff70",
+      "neighbors": [
+        "western_united_states",
+        "ontario",
+        "central_america",
+        "quebec"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.183,
+        "y": 0.702
+      },
+      "armyPosition": {
+        "x": 0.179,
+        "y": 0.667
+      }
+    },
+    {
+      "id": "ontario",
+      "displayName": "Ontario",
+      "continent": "NorthAmerica",
+      "color": "#ffff40",
+      "neighbors": [
+        "eastern_united_states",
+        "western_united_states",
+        "quebec",
+        "greenland",
+        "northwest_territory",
+        "alberta"
+      ],
+      "cardType": "Artillery",
+      "namePosition": {
+        "x": 0.194,
+        "y": 0.792
+      },
+      "armyPosition": {
+        "x": 0.199,
+        "y": 0.815
+      }
+    },
+    {
+      "id": "quebec",
+      "displayName": "Quebec",
+      "continent": "NorthAmerica",
+      "color": "#ffff50",
+      "neighbors": [
+        "northwest_territory",
+        "ontario",
+        "greenland",
+        "eastern_united_states"
+      ],
+      "cardType": "Infantry",
+      "namePosition": {
+        "x": 0.260,
+        "y": 0.813
+      },
+      "armyPosition": {
+        "x": 0.249,
+        "y": 0.790
+      }
+    },
+    {
+      "id": "greenland",
+      "displayName": "Grönland",
+      "continent": "NorthAmerica",
+      "color": "#FFff80",
+      "neighbors": [
+        "northwest_territory",
+        "quebec",
+        "ontario",
+        "iceland"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.353,
+        "y": 0.948
+      },
+      "armyPosition": {
+        "x": 0.366,
+        "y": 0.914
+      }
+    },
+    {
+      "id": "northwest_territory",
+      "displayName": "Nordwest-Territorium",
+      "continent": "NorthAmerica",
+      "color": "#ffff20",
+      "neighbors": [
+        "alaska",
+        "greenland",
+        "alberta",
+        "ontario",
+        "quebec"
+      ],
+      "cardType": "Infantry",
+      "namePosition": {
+        "x": 0.138,
+        "y": 0.884
+      },
+      "armyPosition": {
+        "x": 0.179,
+        "y": 0.876
+      }
+    },
+    {
+      "id": "venecuela",
+      "displayName": "Venezuela",
+      "continent": "SouthAmerica",
+      "color": "#FF0000",
+      "neighbors": [
+        "central_america",
+        "peru",
+        "brasil"
+      ],
+      "cardType": "Artillery",
+      "namePosition": {
+        "x": 0.228,
+        "y": 0.474
+      },
+      "armyPosition": {
+        "x": 0.226,
+        "y": 0.459
+      }
+    },
+    {
+      "id": "peru",
+      "displayName": "Peru",
+      "continent": "SouthAmerica",
+      "color": "#FF0010",
+      "neighbors": [
+        "venecuela",
+        "argentina",
+        "brasil"
+      ],
+      "cardType": "Cavalry",
+      "armyPosition": {
+        "x": 0.237,
+        "y": 0.314
+      }
+    },
+    {
+      "id": "brasil",
+      "displayName": "Brasilien",
+      "continent": "SouthAmerica",
+      "color": "#FF0020",
+      "neighbors": [
+        "venecuela",
+        "peru",
+        "argentina",
+        "north_africa"
+      ],
+      "cardType": "Artillery",
+      "namePosition": {
+        "x": 0.280,
+        "y": 0.363
+      },
+      "armyPosition": {
+        "x": 0.286,
+        "y": 0.333
+      }
+    },
+    {
+      "id": "argentina",
+      "displayName": "Argentinien",
+      "continent": "SouthAmerica",
+      "color": "#FF0030",
+      "neighbors": [
+        "peru",
+        "brasil"
+      ],
+      "cardType": "Infantry",
+      "namePosition": {
+        "x": 0.256,
+        "y": 0.187
+      },
+      "armyPosition": {
+        "x": 0.254,
+        "y": 0.164
+      }
+    },
+    {
+      "id": "north_africa",
+      "displayName": "Nordafrika",
+      "continent": "Africa",
+      "color": "#804010",
+      "neighbors": [
+        "brasil",
+        "congo",
+        "egypt",
+        "east_africa",
+        "western_europe",
+        "southern_europe"
+      ],
+      "cardType": "Cavalry"
+    },
+    {
+      "id": "congo",
+      "displayName": "Kongo",
+      "continent": "Africa",
+      "color": "#804020",
+      "neighbors": [
+        "north_africa",
+        "east_africa",
+        "south_africa"
+      ],
+      "cardType": "Cavalry"
+    },
+    {
+      "id": "south_africa",
+      "displayName": "Südafrika",
+      "continent": "Africa",
+      "color": "#804030",
+      "neighbors": [
+        "congo",
+        "madagascar",
+        "east_africa"
+      ],
+      "cardType": "Infantry"
+    },
+    {
+      "id": "madagascar",
+      "displayName": "Madagaskar",
+      "continent": "Africa",
+      "color": "#804040",
+      "neighbors": [
+        "south_africa",
+        "east_africa"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.616,
+        "y": 0.304
+      },
+      "armyPosition": {
+        "x": 0.606,
+        "y": 0.285
+      }
+    },
+    {
+      "id": "east_africa",
+      "displayName": "Ostafrika",
+      "continent": "Africa",
+      "color": "#804050",
+      "neighbors": [
+        "congo",
+        "madagascar",
+        "south_africa",
+        "egypt",
+        "north_africa",
+        "middle_east"
+      ],
+      "namePosition": {
+        "x": 0.566,
+        "y": 0.475
+      },
+      "armyPosition": {
+        "x": 0.566,
+        "y": 0.496
+      },
+      "cardType": "Artillery"
+    },
+    {
+      "id": "egypt",
+      "displayName": "Ägypten",
+      "continent": "Africa",
+      "color": "#804000",
+      "neighbors": [
+        "north_africa",
+        "southern_europe",
+        "east_africa",
+        "middle_east"
+      ],
+      "armyPosition": {
+        "x": 0.523,
+        "y": 0.599
+      },
+      "namePosition": {
+        "x": 0.523,
+        "y": 0.619
+      },
+      "cardType": "Infantry"
+    },
+    {
+      "id": "southern_europe",
+      "displayName": "Südliches Europa",
+      "continent": "Europe",
+      "color": "#000020",
+      "neighbors": [
+        "egypt",
+        "middle_east",
+        "western_europe",
+        "northern_europe",
+        "ukraine",
+        "north_africa"
+      ],
+      "cardType": "Cavalry"
+    },
+    {
+      "id": "western_europe",
+      "displayName": "Westeuropa",
+      "continent": "Europe",
+      "color": "#000010",
+      "neighbors": [
+        "great_britain",
+        "southern_europe",
+        "northern_europe",
+        "north_africa"
+      ],
+      "cardType": "Artillery"
+    },
+    {
+      "id": "great_britain",
+      "displayName": "Großbritannien",
+      "continent": "Europe",
+      "color": "#000030",
+      "neighbors": [
+        "iceland",
+        "western_europe",
+        "northern_europe",
+        "scandinavia"
+      ],
+      "cardType": "Infantry",
+      "armyPosition": {
+        "x": 0.454,
+        "y": 0.798
+      }
+    },
+    {
+      "id": "iceland",
+      "displayName": "Island",
+      "continent": "Europe",
+      "color": "#000040",
+      "neighbors": [
+        "greenland",
+        "great_britain",
+        "scandinavia"
+      ],
+      "cardType": "Cavalry"
+    },
+    {
+      "id": "scandinavia",
+      "displayName": "Skandinavien",
+      "continent": "Europe",
+      "color": "#000050",
+      "neighbors": [
+        "great_britain",
+        "iceland",
+        "northern_europe",
+        "ukraine"
+      ],
+      "cardType": "Artillery",
+      "armyPosition": {
+        "x": 0.492,
+        "y": 0.852
+      }
+    },
+    {
+      "id": "northern_europe",
+      "displayName": "Mitteleuropa",
+      "continent": "Europe",
+      "color": "#000060",
+      "neighbors": [
+        "southern_europe",
+        "great_britain",
+        "western_europe",
+        "scandinavia",
+        "ukraine"
+      ],
+      "cardType": "Infantry"
+    },
+    {
+      "id": "ukraine",
+      "displayName": "Ukraine",
+      "continent": "Europe",
+      "color": "#000070",
+      "neighbors": [
+        "ural",
+        "southern_europe",
+        "northern_europe",
+        "scandinavia",
+        "afganistan",
+        "middle_east"
+      ],
+      "cardType": "Cavalry"
+    },
+    {
+      "id": "middle_east",
+      "displayName": "Mittlerer Osten",
+      "continent": "Asia",
+      "color": "#00ff00",
+      "neighbors": [
+        "egypt",
+        "southern_europe",
+        "afganistan",
+        "ukraine",
+        "india",
+        "east_africa"
+      ],
+      "cardType": "Artillery"
+    },
+    {
+      "id": "afganistan",
+      "displayName": "Afganistan",
+      "continent": "Asia",
+      "color": "#00ff10",
+      "neighbors": [
+        "middle_east",
+        "india",
+        "china",
+        "ural",
+        "ukraine"
+      ],
+      "cardType": "Infantry"
+    },
+    {
+      "id": "ural",
+      "displayName": "Ural",
+      "continent": "Asia",
+      "color": "#00ff20",
+      "neighbors": [
+        "afganistan",
+        "siberia",
+        "china",
+        "ukraine"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.642,
+        "y": 0.861
+      },
+      "armyPosition": {
+        "x": 0.648,
+        "y": 0.840
+      }
+    },
+    {
+      "id": "siberia",
+      "displayName": "Sibirien",
+      "continent": "Asia",
+      "color": "#00ff30",
+      "neighbors": [
+        "ural",
+        "irkutsk",
+        "china",
+        "yakutsk",
+        "mongolia"
+      ],
+      "cardType": "Artillery"
+    },
+    {
+      "id": "yakutsk",
+      "displayName": "Jakutien",
+      "continent": "Asia",
+      "color": "#00ff40",
+      "neighbors": [
+        "siberia",
+        "irkutsk",
+        "kamchatka"
+      ],
+      "cardType": "Infantry"
+    },
+    {
+      "id": "kamchatka",
+      "displayName": "Kamtschatka",
+      "continent": "Asia",
+      "color": "#00ff50",
+      "neighbors": [
+        "yakutsk",
+        "irkutsk",
+        "mongolia",
+        "japan",
+        "alaska"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.856,
+        "y": 0.873
+      },
+      "armyPosition": {
+        "x": 0.846,
+        "y": 0.862
+      }
+    },
+    {
+      "id": "japan",
+      "displayName": "Japan",
+      "continent": "Asia",
+      "color": "#00ff60",
+      "neighbors": [
+        "mongolia",
+        "kamchatka"
+      ],
+      "cardType": "Artillery",
+      "namePosition": {
+        "x": 0.886,
+        "y": 0.715
+      },
+      "armyPosition": {
+        "x": 0.878,
+        "y": 0.682
+      }
+    },
+    {
+      "id": "irkutsk",
+      "displayName": "Irkutsk",
+      "continent": "Asia",
+      "color": "#00ff70",
+      "neighbors": [
+        "siberia",
+        "yakutsk",
+        "kamchatka",
+        "mongolia"
+      ],
+      "cardType": "Infantry",
+      "namePosition": {
+        "x": 0.758,
+        "y": 0.819
+      },
+      "armyPosition": {
+        "x": 0.765,
+        "y": 0.802
+      }
+    },
+    {
+      "id": "mongolia",
+      "displayName": "Mongolei",
+      "continent": "Asia",
+      "color": "#00ff80",
+      "neighbors": [
+        "irkutsk",
+        "kamchatka",
+        "japan",
+        "china",
+        "siberia"
+      ],
+      "cardType": "Cavalry"
+    },
+    {
+      "id": "china",
+      "displayName": "China",
+      "continent": "Asia",
+      "color": "#00ff90",
+      "neighbors": [
+        "mongolia",
+        "afganistan",
+        "india",
+        "siberia",
+        "ural",
+        "siam"
+      ],
+      "cardType": "Artillery"
+    },
+    {
+      "id": "siam",
+      "displayName": "Siam",
+      "continent": "Asia",
+      "color": "#00ffaa",
+      "neighbors": [
+        "indoesia",
+        "india",
+        "china"
+      ],
+      "cardType": "Infantry",
+      "namePosition": {
+        "x": 0.772,
+        "y": 0.559
+      },
+      "armyPosition": {
+        "x": 0.788,
+        "y": 0.529
+      }
+    },
+    {
+      "id": "india",
+      "displayName": "Indien",
+      "continent": "Asia",
+      "color": "#00ffbb",
+      "neighbors": [
+        "middle_east",
+        "afganistan",
+        "china",
+        "siam"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.687,
+        "y": 0.623
+      },
+      "armyPosition": {
+        "x": 0.707,
+        "y": 0.589
+      }
+    },
+    {
+      "id": "indoesia",
+      "displayName": "Indonesien",
+      "continent": "Australia",
+      "color": "#400000",
+      "neighbors": [
+        "siam",
+        "western_australia",
+        "new_guinea"
+      ],
+      "cardType": "Artillery",
+      "armyPosition": {
+        "x": 0.831,
+        "y": 0.432
+      },
+      "namePosition": {
+        "x": 0.848,
+        "y": 0.455
+      }
+    },
+    {
+      "id": "western_australia",
+      "displayName": "Westaustralien",
+      "continent": "Australia",
+      "color": "#400010",
+      "neighbors": [
+        "indoesia",
+        "eastern_australia",
+        "new_guinea"
+      ],
+      "cardType": "Infantry",
+      "armyPosition": {
+        "x": 0.845,
+        "y": 0.248
+      },
+      "namePosition": {
+        "x": 0.852,
+        "y": 0.213
+      }
+    },
+    {
+      "id": "eastern_australia",
+      "displayName": "Ostaustralien",
+      "continent": "Australia",
+      "color": "#400020",
+      "neighbors": [
+        "western_australia",
+        "new_guinea"
+      ],
+      "cardType": "Cavalry",
+      "namePosition": {
+        "x": 0.895,
+        "y": 0.264
+      },
+      "armyPosition": {
+        "x": 0.919,
+        "y": 0.226
+      }
+    },
+    {
+      "id": "new_guinea",
+      "displayName": "Neuguinea",
+      "continent": "Australia",
+      "color": "#400030",
+      "neighbors": [
+        "indoesia",
+        "eastern_australia",
+        "western_australia"
+      ],
+      "cardType": "Artillery",
+      "namePosition": {
+        "x": 0.922,
+        "y": 0.407
+      },
+      "armyPosition": {
+        "x": 0.916,
+        "y": 0.383
+      }
+    }
+  ]
+}

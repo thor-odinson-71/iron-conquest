@@ -1,0 +1,68 @@
+{
+  "album": "Crown & Compass",
+  "tracks": [
+    {
+      "file": "01_The_Council_of_Kings.mp3",
+      "title": "The Council of Kings",
+      "description": "Noble, stately orchestral music",
+      "guid": "8c8b911785555e87b718dffe1220dbd8",
+      "sha256": "2993ca184ce43628e7160d44972548787878627f25629b5e35404b709b5b5d0f",
+      "duration_seconds": 100,
+      "integrated_lufs": -20.0
+    },
+    {
+      "file": "02_Across_the_Continents.mp3",
+      "title": "Across the Continents",
+      "description": "Light, adventurous processional chamber orchestra",
+      "guid": "dc66a9b0584c5dd0a8373b5f49747f17",
+      "sha256": "d68be7eb91bec184b92753bc95c601936a3240d1cd34c67de1645acf8874e5cd",
+      "duration_seconds": 100,
+      "integrated_lufs": -20.1
+    },
+    {
+      "file": "03_Banners_at_Dawn.mp3",
+      "title": "Banners at Dawn",
+      "description": "Dignified orchestral march",
+      "guid": "2492bbd1bf775892a52e475c1741963b",
+      "sha256": "f16cc6c0c441693f968bc08cf2540a5e4925c3d2ccab793e8b69807dd52fefde",
+      "duration_seconds": 100,
+      "integrated_lufs": -20.1
+    },
+    {
+      "file": "04_The_Meridian.mp3",
+      "title": "The Meridian",
+      "description": "Measured baroque chamber movement",
+      "guid": "f02969a9aeb55108b3520b0012c596e4",
+      "sha256": "da57df5a69dd17961fc5a772d8df564d46df6591b566e1a83cab37ff62eeab29",
+      "duration_seconds": 100,
+      "integrated_lufs": -20.0
+    },
+    {
+      "file": "05_The_Gilded_Hall.mp3",
+      "title": "The Gilded Hall",
+      "description": "Courtly early-classical minuet",
+      "guid": "d4f4ffa66e1a5ee092113a1200f16c0c",
+      "sha256": "1488513b1b52df23e1f160c25d7ea51170662703130d2029cdeab55ce10e2bf2",
+      "duration_seconds": 100,
+      "integrated_lufs": -20.1
+    },
+    {
+      "file": "06_The_Watch_at_Dusk.mp3",
+      "title": "The Watch at Dusk",
+      "description": "Reflective slow movement",
+      "guid": "e170ae3d36fb5583a072d4d0fe70eb62",
+      "sha256": "6216c1e632778882e11ae0d9df8493b9e073fafc4fb11bb615cf57660bc90d59",
+      "duration_seconds": 92.9,
+      "integrated_lufs": -20.0
+    },
+    {
+      "file": "07_The_Royal_Standard.mp3",
+      "title": "The Royal Standard",
+      "description": "Stately processional chamber orchestra",
+      "guid": "222b2f01c9815b84935a9f6a63298847",
+      "sha256": "c23f95fa0e29980da1a087d53adb2a8b71f3ec23b0652d6bf8351f5ad5bd4867",
+      "duration_seconds": 100,
+      "integrated_lufs": -20.0
+    }
+  ]
+}

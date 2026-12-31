@@ -1,0 +1,65 @@
+# Unity-generated directories
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/MemoryCaptures/
+/Recordings/
+
+# Unity recovery scenes
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
+# Unity-generated project files
+/*.csproj
+/*.sln
+/*.slnx
+/*.unityproj
+/*.suo
+/*.user
+/*.userprefs
+
+# .NET build artifacts
+**/bin/
+**/obj/
+**/TestResults/
+
+# Simulation results
+/SimulationResults/
+
+# IDE settings
+.idea/
+.vs/
+.vscode/
+*.DotSettings.user
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Local secrets and signing files
+.env
+.env.*
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+
+# Local AI development configuration
+/.agents/
+/.claude/
+
+# Compiled Linux release
+/linux/

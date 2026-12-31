@@ -1,0 +1,76 @@
+{
+  "missions": [
+    {
+      "id": "europe_australia",
+      "title": "Europa und Australien",
+      "description": "Erobere Europa und Australien.",
+      "type": "ConquerContinents",
+      "continents": ["Europe", "Australia"]
+    },
+    {
+      "id": "asia_southamerica",
+      "title": "Asien und Südamerika",
+      "description": "Erobere Asien und Südamerika.",
+      "type": "ConquerContinents",
+      "continents": ["Asia", "SouthAmerica"]
+    },
+    {
+      "id": "asia_africa",
+      "title": "Asien und Afrika",
+      "description": "Erobere Asien und Afrika.",
+      "type": "ConquerContinents",
+      "continents": ["Asia", "Africa"]
+    },
+    {
+      "id": "northamerica_africa",
+      "title": "Nordamerika und Afrika",
+      "description": "Erobere Nordamerika und Afrika.",
+      "type": "ConquerContinents",
+      "continents": ["NorthAmerica", "Africa"]
+    },
+    {
+      "id": "northamerica_australia",
+      "title": "Nordamerika und Australien",
+      "description": "Erobere Nordamerika und Australien.",
+      "type": "ConquerContinents",
+      "continents": ["NorthAmerica", "Australia"]
+    },
+    {
+      "id": "europe_southamerica_plus",
+      "title": "Europa, Südamerika und ein weiteren Kontinent",
+      "description": "Erobere Europa, Südamerika und einen weiteren Kontinent deiner Wahl. Kontrolliere diese drei Kontinente",
+      "type": "ConquerContinents",
+      "continents": ["Europe", "SouthAmerica"],
+      "additionalContinentCount": 1
+    },
+    {
+      "id": "europe_australia_plus",
+      "title": "Europa, Australien und ein weiteren Kontinent",
+      "description": "Erobere Europa, Australien und einen weiteren Kontinent deiner Wahl. Kontrolliere diese drei Kontinente",
+      "type": "ConquerContinents",
+      "continents": ["Europe", "Australia"],
+      "additionalContinentCount": 1
+    },
+    {
+      "id": "territories_24",
+      "title": "24 Territorien",
+      "description": "Erobere 24 Territorien.",
+      "type": "ConquerTerritories",
+      "requiredTerritoryCount": 24
+    },
+    {
+      "id": "territories_18",
+      "title": "18 Territorien",
+      "description": "Erobere 18 Territorien und besetze alle mit mindestens 2 Armeen.",
+      "type": "ConquerTerritories",
+      "requiredTerritoryCount": 18,
+      "minimumArmiesPerTerritory": 2
+    },
+    {
+      "id": "destroy_player",
+      "title": "Vernichte einen Spieler",
+      "description": "Vernichte den zugewiesenen Zielspieler.",
+      "type": "DestroyPlayer"
+    }
+  ]
+}

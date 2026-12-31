@@ -1,0 +1,6 @@
+{
+  "name": "IronConquest.Core",
+  "rootNamespace": "IronConquest.Core",
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

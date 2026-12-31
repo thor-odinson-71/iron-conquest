@@ -1,0 +1,13 @@
+{
+  "name": "IronConquest.Core.Tests",
+  "references": [
+    "IronConquest.Core"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}
