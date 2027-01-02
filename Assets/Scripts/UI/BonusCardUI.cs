@@ -1,4 +1,5 @@
 using TMPro;
+using IronConquest.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
@@ -26,13 +27,11 @@ public class BonusCardUI : MonoBehaviour
     {
         if (card.type == BonusCardType.Wildcard)
         {
-            territoryNameText.text = "Joker";
+            territoryNameText.text = GameText.Get("Card.Wild");
         }
         else
         {
-            territoryNameText.text = string.IsNullOrWhiteSpace(card.territoryName)
-            ? GameManager.Instance.Map.GetTerritoryDisplayName(card.territoryId)
-            : card.territoryName;
+            territoryNameText.text = GameText.Territory(card.territoryId, card.territoryName);
         }
     }
     SetSelected(false);

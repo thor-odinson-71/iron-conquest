@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1dd9332c50e365c459c628a961f66559, type: 2}
-  m_sharedMaterial: {fileID: 3081124375011493110, guid: 1dd9332c50e365c459c628a961f66559, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: d905e67eb74ea673fa6b6943e1e624a0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -116,7 +116,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -191,6 +191,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TerritoryArmyBadgeUI
   armyIcon: {fileID: 411812140149357396}
   armyText: {fileID: 3052456791206564785}
+  lightOutlineMaterial: {fileID: 2100000, guid: 1cb2392021875c107a3aff1105675b92, type: 2}
+  darkOutlineMaterial: {fileID: 2100000, guid: d905e67eb74ea673fa6b6943e1e624a0, type: 2}
+  armyIconOutline: {fileID: 7164881388667960712}
 --- !u!114 &3397344316100100504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,6 +246,7 @@ GameObject:
   - component: {fileID: 5160271898571823617}
   - component: {fileID: 411812140149357396}
   - component: {fileID: 6426300240903908419}
+  - component: {fileID: 7164881388667960712}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -327,3 +331,18 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &7164881388667960712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4402989711783207328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.04, g: 0.025, b: 0.015, a: 1}
+  m_EffectDistance: {x: 1.2, y: 1.2}
+  m_UseGraphicAlpha: 1

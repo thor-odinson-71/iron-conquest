@@ -1,4 +1,5 @@
 using TMPro;
+using IronConquest.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
@@ -85,24 +86,24 @@ public class PlayerSetupRowUI : MonoBehaviour
         var labels = new List<string>();
         // Null denotes a human, not a generic AI.
         options.Add(null);
-        labels.Add("Mensch");
+        labels.Add(GameText.Get("Setup.Human"));
         if (!easyOnly)
         {
             options.Add(new OpponentChoice(OpponentMode.Random));
-            labels.Add("KI · Zufällig");
+            labels.Add(GameText.Get("Setup.Random"));
             options.Add(new OpponentChoice(OpponentMode.Hidden));
-            labels.Add("KI · Unbekannt");
+            labels.Add(GameText.Get("Setup.Hidden"));
             foreach (var profile in PersonalityCatalog.All)
             {
                 if (occupied.Contains(profile.Id) && !(player.controlType == PlayerControlType.AI &&
                     player.opponentMode == OpponentMode.Selected && player.aiPersonalityId == profile.Id))
                     continue;
                 options.Add(new OpponentChoice(OpponentMode.Selected, profile.Id));
-                labels.Add(profile.Id=="alexander" ? "KI · Alexander" : "KI · "+profile.Name);
+                labels.Add(GameText.Get("Setup.Character", profile.Id=="alexander" ? "Alexander" : profile.Name));
             }
         }
         options.Add(new OpponentChoice(OpponentMode.Classic));
-        labels.Add(easyOnly ? "KI · Leicht" : "KI · Klassisch");
+        labels.Add(easyOnly ? GameText.Get("Setup.Easy") : GameText.Get("Setup.Classic"));
 
         int index=0;
         if (player.controlType == PlayerControlType.AI)
@@ -143,7 +144,7 @@ public class PlayerSetupRowUI : MonoBehaviour
             player.controlType=PlayerControlType.Human;
             player.opponentMode=OpponentMode.Classic;
             player.aiPersonalityId=null;
-            if (!wasHuman) player.displayName="Spieler "+OpponentRoster.SlotLabel(player).Substring(3);
+            if (!wasHuman) player.displayName=GameText.Get("Setup.PlayerName", player.id != null && player.id.StartsWith("player_", StringComparison.Ordinal) ? player.id.Substring(7) : player.id);
         }
         else
         {
@@ -161,7 +162,9 @@ public class PlayerSetupRowUI : MonoBehaviour
         CommanderPortraits.Apply(portrait, player, easyOnly);
         if (nameInput==null) return;
         nameInput.readOnly=player.controlType==PlayerControlType.AI && player.opponentMode!=OpponentMode.Classic;
-        nameInput.SetTextWithoutNotify(easyOnly && player.controlType==PlayerControlType.AI &&
-            player.opponentMode!=OpponentMode.Classic ? OpponentRoster.SlotLabel(player) : OpponentRoster.SetupLabel(player));
+        nameInput.SetTextWithoutNotify(player.controlType == PlayerControlType.AI && player.opponentMode != OpponentMode.Classic &&
+            (easyOnly || player.opponentMode != OpponentMode.Selected)
+            ? GameText.Get("Setup.AIName", player.id != null && player.id.StartsWith("player_", StringComparison.Ordinal) ? player.id.Substring(7) : player.id)
+            : OpponentRoster.SetupLabel(player));
     }
 }

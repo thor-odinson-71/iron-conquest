@@ -1,0 +1,14 @@
+{
+  "Assets/Scripts/TerritoryArmyBadgeUI.cs": [
+    [
+      "    [SerializeField] private TextMeshProUGUI armyText;",
+      "    [SerializeField] private TextMeshProUGUI armyText;\n\n    [Header(\"Map contrast\")]\n    [SerializeField] private Material lightOutlineMaterial;\n    [SerializeField] private Material darkOutlineMaterial;\n    [SerializeField] private Outline armyIconOutline;\n\n    private void Awake()\n    {\n        if (armyText != null)\n            ApplyContrast(armyText.color);\n    }",
+      1
+    ],
+    [
+      "        if (armyText != null)\n            armyText.color = color;\n    }\n}",
+      "        if (armyText != null)\n            armyText.color = color;\n\n        ApplyContrast(color);\n    }\n\n    private void ApplyContrast(Color color)\n    {\n        // Use the luminance of the unmodified player color, not the map texture.\n        Color linear = color.linear;\n        float luminance = .2126f * linear.r + .7152f * linear.g + .0722f * linear.b;\n        Material preset = luminance < .17f ? lightOutlineMaterial : darkOutlineMaterial;\n        if (preset == null) return;\n\n        if (armyText != null && armyText.fontSharedMaterial != preset)\n        {\n            armyText.fontSharedMaterial = preset;\n            armyText.UpdateMeshPadding();\n        }\n\n        if (armyIconOutline != null)\n        {\n            Color outline = preset.GetColor(\"_OutlineColor\");\n            if (armyIconOutline.effectColor != outline)\n                armyIconOutline.effectColor = outline;\n        }\n    }\n}",
+      1
+    ]
+  ]
+}

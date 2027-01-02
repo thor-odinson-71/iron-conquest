@@ -63,3 +63,10 @@ Desktop.ini
 
 # Compiled Linux release
 /linux/
+
+# Embedded, verified Isle of Byte localization binary
+!/Packages/com.isleofbyte.localization.unity/Plugins/IsleOfByte.Localization.Core.dll
+
+# Localization package samples
+!/Packages/com.isleofbyte.localization.unity/Samples~/
+!/Packages/com.isleofbyte.localization.unity/Samples~/**

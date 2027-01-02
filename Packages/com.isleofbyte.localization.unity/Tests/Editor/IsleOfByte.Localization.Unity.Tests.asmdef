@@ -1,0 +1,22 @@
+{
+  "name": "IsleOfByte.Localization.Unity.Tests",
+  "references": [
+    "IsleOfByte.Localization.Unity",
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "autoReferenced": false,
+  "precompiledReferences": [
+    "IsleOfByte.Localization.Core.dll",
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

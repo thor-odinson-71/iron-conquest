@@ -24,3 +24,5 @@ is made.
 See [ASSET_MANIFEST.csv](ASSET_MANIFEST.csv) and [CREDITS.md](CREDITS.md).
 Historical assets are recorded there solely for attribution and provenance;
 they are not licensed by this project and are not intended for distribution.
+
+The bundled Isle of Byte Localization 0.1.0 code and Core DLL are covered by the MIT license in `Licenses/IsleOfByte.Localization-MIT.txt`. Third-party Unity dependencies retain their respective terms.

@@ -1,4 +1,5 @@
 using UnityEngine;
+using IronConquest.Localization;
 using System.Collections.Generic;
 using System.Data;
 using IronConquest.Core;
@@ -87,18 +88,18 @@ public class LogicHelper
             if (LogicHelper.PlayerControlsContinent(player, bonus.continent, map))
             {
                 continentArmies += bonus.bonusArmies;
-                continentText += $"\n{bonus.continent}: +{bonus.bonusArmies}";
+                continentText += $"\n{GameText.ContinentName(bonus.continent)}: +{bonus.bonusArmies}";
             }
         }
 
         int total = territoryArmies + continentArmies;
 
         if (string.IsNullOrWhiteSpace(continentText))
-            continentText = "\nKeine Kontinentboni";
+            continentText = "\n" + GameText.Get("Round.None");
 
         return
-            $"Territorien: {ownedTerritories} → +{territoryArmies}\n" +
-            $"Kontinente:{continentText}\n\n" +
-            $"Gesamt: {total} Armeen";
+            GameText.Get("Round.Territories", ownedTerritories, territoryArmies) + "\n" +
+            GameText.Get("Round.Continents") + continentText + "\n\n" +
+            GameText.Get("Round.Total", total);
     }
 }

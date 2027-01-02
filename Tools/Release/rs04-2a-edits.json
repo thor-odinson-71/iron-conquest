@@ -1,0 +1,60 @@
+{
+  "Assets/Scripts/Map.cs": [
+    [
+      "    [SerializeField] private float nameLabelShowZoom = 1.0f;",
+      "    [Tooltip(\"Keep territory names visible at the fitted overview zoom.\")]\n    [SerializeField] private bool showNamesAtOverview = true;\n    [SerializeField] private float nameLabelShowZoom = 1.0f;",
+      1
+    ],
+    [
+      "                pair.Value.SetName(GameText.Territory(territory));\n        UpdateSelectedTerritoryName();",
+      "                pair.Value.SetName(GameText.Territory(territory));\n        UpdateNameLabelVisibility();\n        UpdateSelectedTerritoryName();",
+      1
+    ],
+    [
+      "        bool visible = currentZoom >= nameLabelShowZoom;\n\n        foreach (var label in nameLabels.Values)\n        {\n            if (label != null)\n                label.gameObject.SetActive(visible);\n        }",
+      "        bool visible = showNamesAtOverview || currentZoom >= nameLabelShowZoom;\n\n        foreach (var label in nameLabels.Values)\n        {\n            if (label != null && label.gameObject.activeSelf != visible)\n                label.gameObject.SetActive(visible);\n        }",
+      1
+    ],
+    [
+      "        mapRootRect.anchoredPosition = Vector2.zero;\n        ClampToViewport();\n    }\n\n    private float GetMinZoomToCoverViewport()",
+      "        mapRootRect.anchoredPosition = Vector2.zero;\n        ClampToViewport();\n        UpdateNameLabelVisibility();\n    }\n\n    private float GetMinZoomToCoverViewport()",
+      1
+    ],
+    [
+      "        // SyncVisualLayers();\n        ClampToViewport();\n    }\n    private MapPoint GetDefaultPosition",
+      "        // SyncVisualLayers();\n        ClampToViewport();\n        UpdateNameLabelVisibility();\n    }\n    private MapPoint GetDefaultPosition",
+      1
+    ]
+  ],
+  "Assets/Scripts/Localization/GameText.cs": [
+    [
+      "            return text == key ? fallback : text;",
+      "            return string.IsNullOrWhiteSpace(text) || text == key ? fallback : text;",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/ScrollbarSkin.cs": [
+    [
+      "public static class ScrollbarSkin\n{\n    public static bool Apply",
+      "public static class ScrollbarSkin\n{\n    // Match the authored slider: the movable part stays inside its ornamental caps.\n    private const float TrackEndMarginRatio = .13f;\n\n    public static bool Apply",
+      1
+    ],
+    [
+      "        area.anchorMin = Vector2.zero;\n        area.anchorMax = Vector2.one;\n        area.pivot = new Vector2(.5f, .5f);\n        var inset = vertical ? new Vector2(0, 3) : new Vector2(3, 0);\n        area.offsetMin = inset;\n        area.offsetMax = -inset;",
+      "        area.anchorMin = vertical ? new Vector2(0, TrackEndMarginRatio) :\n            new Vector2(TrackEndMarginRatio, 0);\n        area.anchorMax = vertical ? new Vector2(1, 1f - TrackEndMarginRatio) :\n            new Vector2(1f - TrackEndMarginRatio, 1);\n        area.pivot = new Vector2(.5f, .5f);\n        area.offsetMin = area.offsetMax = Vector2.zero;",
+      1
+    ]
+  ],
+  "Assets/Editor/IronConquest/ScrollbarDesignMigration.cs": [
+    [
+      "            foreach (var dropdown in root.GetComponentsInChildren<TMP_Dropdown>(true))",
+      "            AlignPlayerListScrollbar(root, undo);\n            foreach (var dropdown in root.GetComponentsInChildren<TMP_Dropdown>(true))",
+      1
+    ],
+    [
+      "            return count;\n        }\n    }\n}",
+      "            return count;\n        }\n\n        private static void AlignPlayerListScrollbar(GameObject root, bool undo)\n        {\n            foreach (var scroll in root.GetComponentsInChildren<ScrollRect>(true))\n            {\n                if (scroll.content == null || scroll.content.name != \"PlayerListContainer\" ||\n                    scroll.GetComponentInParent<PlayerSetupPanelUI>(true) == null ||\n                    scroll.viewport == null || scroll.verticalScrollbar == null ||\n                    scroll.horizontal || !scroll.vertical) continue;\n\n                var bar = (RectTransform)scroll.verticalScrollbar.transform;\n                if (bar.parent != scroll.transform || scroll.viewport.parent != scroll.transform)\n                    continue;\n\n                if (undo) Undo.RegisterFullObjectHierarchyUndo(scroll.gameObject, \"Align player list scrollbar\");\n                // AutoHideAndExpandViewport drives the bar with a bottom reservation\n                // for the unused horizontal scrollbar. Use a fixed, symmetric gutter.\n                scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;\n                scroll.horizontalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;\n                scroll.viewport.anchorMin = Vector2.zero;\n                scroll.viewport.anchorMax = Vector2.one;\n                scroll.viewport.offsetMin = Vector2.zero;\n                scroll.viewport.offsetMax = new Vector2(-23f, 0f);\n\n                bar.localScale = Vector3.one;\n                bar.localRotation = Quaternion.identity;\n                bar.anchorMin = new Vector2(1f, 0f);\n                bar.anchorMax = Vector2.one;\n                bar.pivot = new Vector2(1f, .5f);\n                bar.offsetMin = new Vector2(-20f, 4f);\n                bar.offsetMax = new Vector2(0f, -4f);\n            }\n        }\n    }\n}",
+      1
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "IsleOfByte.Localization.Unity",
+  "rootNamespace": "IsleOfByte.Localization.Unity",
+  "references": ["Unity.TextMeshPro", "Unity.ugui"],
+  "overrideReferences": true,
+  "precompiledReferences": ["IsleOfByte.Localization.Core.dll", "Newtonsoft.Json.dll"],
+  "autoReferenced": true
+}

@@ -1,4 +1,5 @@
 using System;
+using IronConquest.Localization;
 using IronConquest.Core;
 using System.Collections;
 using TMPro;
@@ -80,8 +81,8 @@ public class ArmyMoveDialog : MonoBehaviour
         armySlider.SetValueWithoutNotify(currentArmies);
         initializingSlider = false;
 
-        sourceText.text = source.displayName;
-        targetText.text = target.displayName;
+        sourceText.text = GameText.Territory(source);
+        targetText.text = GameText.Territory(target);
         minText.text = minArmies.ToString();
         maxText.text = maxArmies.ToString();
 

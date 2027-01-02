@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using IronConquest.Localization;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -82,51 +83,37 @@ internal sealed class BattleSidebarUI
             var owned = territories.Where(t => t.owner == active).ToArray();
             int continents = territories.GroupBy(t => t.continentEnum)
                 .Count(g => g.All(t => t.owner == active));
-            statistics.text = $"Gebiete: {owned.Length}/{territories.Length}\nArmeen: {owned.Sum(t => t.armyCount)}\nKontinente: {continents}\nKarten: {active.bonusCards?.Count ?? 0}";
+            statistics.text = GameText.Get("Sidebar.Statistics", owned.Length, territories.Length, owned.Sum(t => t.armyCount), continents, active.bonusCards?.Count ?? 0);
         }
         if (selected == null)
         {
             title.text = PhaseName(state);
-            action.text = active == null ? "" : "Kein Gebiet ausgewählt";
+            action.text = active == null ? "" : GameText.Get("Sidebar.NoSelection");
             details.text = "";
             return;
         }
-        title.text = target != null ? operation : selected.displayName;
+        title.text = target != null ? operation : GameText.Territory(selected);
         action.text = target != null
-            ? $"{selected.displayName} · {selected.owner?.displayName ?? "–"}\n{selected.armyCount} Armeen\n→ {target.displayName} · {target.owner?.displayName ?? "–"}\n{target.armyCount} Armeen"
-            : $"Eigentümer: {selected.owner?.displayName ?? "–"}\nArmeen: {selected.armyCount}";
+            ? $"{GameText.Territory(selected)} · {selected.owner?.displayName ?? "–"}\n{GameText.Get("Sidebar.ArmyCount", selected.armyCount)}\n→ {GameText.Territory(target)} · {target.owner?.displayName ?? "–"}\n{GameText.Get("Sidebar.ArmyCount", target.armyCount)}"
+            : GameText.Get("Sidebar.Owner", selected.owner?.displayName ?? "–") + "\n" + GameText.Get("Sidebar.ArmyCount", selected.armyCount);
         var focus = target ?? selected;
         var neighbors = territories.Where(t => focus.neighbors != null && focus.neighbors.Contains(t.id)).ToArray();
         var continent = territories.Where(t => t.continentEnum == focus.continentEnum).ToArray();
         int held = focus.owner == null ? 0 : continent.Count(t => t.owner == focus.owner);
         int bonus = bonuses?.FirstOrDefault(b => b.continent == focus.continentEnum)?.bonusArmies ?? 0;
         int hostile = neighbors.Count(t => t.owner != null && t.owner != focus.owner);
-        details.text = $"{ContinentName(focus.continentEnum)}\nBesitz: {held}/{continent.Length}\nKontinentbonus: +{bonus}\nFeindliche Nachbarn: {hostile}/{neighbors.Length}";
-    }
-
-    private static string ContinentName(Continent c)
-    {
-        switch (c)
-        {
-            case Continent.NorthAmerica: return "Nordamerika";
-            case Continent.SouthAmerica: return "Südamerika";
-            case Continent.Europe: return "Europa";
-            case Continent.Africa: return "Afrika";
-            case Continent.Asia: return "Asien";
-            case Continent.Australia: return "Australien";
-            default: return c.ToString();
-        }
+        details.text = GameText.Get("Sidebar.Details", GameText.ContinentName(focus.continentEnum), held, continent.Length, bonus, hostile, neighbors.Length);
     }
 
     private static string PhaseName(GameState state)
     {
-        if ((state & GameState.MenuMode) != 0) return "Spielübersicht";
-        if ((state & GameState.InitialPlacement) != 0) return "Startaufstellung";
-        if ((state & GameState.AllocatingArmies) != 0) return "Verstärkung";
-        if ((state & GameState.PlacingArmies) != 0) return "Platzieren";
-        if ((state & GameState.Attacking) != 0) return "Angriff";
-        if ((state & GameState.Regrouping) != 0) return "Stationieren";
-        if ((state & GameState.FinishRound) != 0) return "Zugende";
-        return "Spielübersicht";
+        if ((state & GameState.MenuMode) != 0) return GameText.Get("Phase.Overview");
+        if ((state & GameState.InitialPlacement) != 0) return GameText.Get("Phase.Initial");
+        if ((state & GameState.AllocatingArmies) != 0) return GameText.Get("Phase.Reinforcement");
+        if ((state & GameState.PlacingArmies) != 0) return GameText.Get("Phase.Place");
+        if ((state & GameState.Attacking) != 0) return GameText.Get("Phase.Attack");
+        if ((state & GameState.Regrouping) != 0) return GameText.Get("Phase.Regroup");
+        if ((state & GameState.FinishRound) != 0) return GameText.Get("Phase.End");
+        return GameText.Get("Phase.Overview");
     }
 }

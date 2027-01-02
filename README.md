@@ -24,8 +24,9 @@ rival commanders and the uncertainty of dice.
 - A parchment-and-gold interface, commander portraits and contextual territory information.
 - Original seven-track orchestral soundtrack, *Crown & Compass*.
 
-The current game interface is in German. This English README introduces the
-project to an international audience.
+The interface supports **German, English, Spanish, French, Italian and Portuguese**.
+Change the language in Settings. Country labels and game messages follow your selection.
+Map labels adapt their contrast to the underlying territory colours.
 
 ## Gameplay
 
@@ -75,7 +76,7 @@ from following an identical script in every match.
    `ProjectSettings`) to Unity Hub and open it.
 4. Let the Package Manager resolve the dependencies. Open
    `Assets/Scenes/SampleScene.unity` and press Play.
-5. Select **Neues Spiel** and configure the players, victory condition and
+5. Select **New Game** (in your selected language) and configure the players, victory condition and
    difficulty.
 
 Windows and Linux desktop build profiles are included. See the [build guide](docs/BUILD.md)
@@ -84,6 +85,10 @@ when they have been tested and published; this repository contains project sourc
 not the Unity editor or installed package cache.
 
 ## Development
+
+The embedded Isle of Byte Localization package (0.1.0) is included in this repository.
+Its Core source and self-tests are available in `Tools/LocalizationSource`.
+No external local checkout is required to open the Unity project.
 
 The game uses C# and Unity. A Unity-independent core supports both the in-game
 AI and a .NET tournament simulation tool for repeatable strategy comparisons.

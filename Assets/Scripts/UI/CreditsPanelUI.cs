@@ -1,4 +1,5 @@
 using System;
+using IronConquest.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,38 +13,12 @@ internal static class CreditsPanelUI
     private static readonly Color Gold = new Color32(191, 144, 73, 255);
     private static readonly Color Paper = new Color32(238, 207, 151, 255);
 
-    private const string Credits =
-        "<b>Entwicklung & Gestaltung</b>\n" +
-        "Isle of Byte\n" +
-        "Grafiken: Eigenentwicklung und KI-unterstützte Gestaltung\n" +
-        "KI-Strategie, neue Spielgeräusche und Musiksignale: mit OpenAI-Unterstützung\n\n" +
-        "<b>Hintergrundmusik – Crown & Compass</b>\n" +
-        "Original-Soundtrack für Iron Conquest · Isle of Byte / OpenAI Sound\n" +
-        "The Council of Kings\n" +
-        "Across the Continents\n" +
-        "Banners at Dawn\n" +
-        "The Meridian\n" +
-        "The Gilded Hall\n" +
-        "The Watch at Dusk\n" +
-        "The Royal Standard\n" +
-        "\n<b>Historische Musikaufnahmen</b>\n" +
-        "Frühere Versionen verwendeten Aufnahmen von freesound_community, JuliusH und Nesrality. Die vier freesound_community-Titel stammen vermutlich vom United States Army Old Guard Fife and Drum Corps. Vielen Dank an die Künstler. Die ursprünglichen Aufnahmen wurden ersetzt.\n\n" +
-        "<b>Schriftgestaltung</b>\n" +
-        "Cinzel & Cinzel Decorative – Natanael Gama\n" +
-        "Cormorant Garamond – Christian Thalmann / Cormorant Project Authors\n" +
-        "EB Garamond – Georg Duffner und Octavio Pardo\n" +
-        "Montagu Slab – Florian Karsten\n" +
-        "Liberation Sans – Google / Red Hat und Mitwirkende\n\n" +
-        "<b>Historische Soundeffekte</b>\n" +
-        "Die ursprüngliche Version verwendete u. a. Effekte von abstraktgeneriert und Francisco Julio Rayol Santos. Danke an beide Künstler. Die Effekte wurden inzwischen ersetzt.\n\n" +
-        "<b>Vielen Dank an alle Mitwirkenden.</b>\n" +
-        "Quellen, Lizenzen und Prüfstatus: CREDITS.md / THIRD_PARTY_NOTICES.md.";
-
     public static Button CreateMenuButton(RectTransform parent, Button style)
     {
         // MainMenu's six full-size buttons and its footer remain in place.
         // Put a separate, understated control at the right of the footer.
         var button = MakeButton("CreditsButton", parent, "Mitwirkende", style, null);
+        GameText.Bind(button.GetComponentInChildren<TMP_Text>(true), "Menu.Credits");
         var rect = (RectTransform)button.transform;
         rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
         rect.pivot = new Vector2(1f, 0f);
@@ -83,6 +58,7 @@ internal static class CreditsPanelUI
             ? settings.transform.Find("ItemLine/GameGoalText")?.GetComponent<TMP_Text>() : null;
         var title = MakeText("Headline", rect, headline, "Mitwirkende", 25f);
         title.alignment = TextAlignmentOptions.Center;
+        GameText.Bind(title, "Menu.Credits");
         SetStretch(title.rectTransform, new Vector2(42, -63), new Vector2(-42, -27), true);
 
         var viewport = ChildRect("CreditsViewport", rect);
@@ -92,7 +68,7 @@ internal static class CreditsPanelUI
         hitArea.color = new Color(1f, 1f, 1f, 0f);
         hitArea.raycastTarget = true;
 
-        var body = MakeText("CreditsText", viewport, bodyTemplate, Credits, 17f);
+        var body = MakeText("CreditsText", viewport, bodyTemplate, GameText.Get("Credits.Body"), 17f);
         body.alignment = TextAlignmentOptions.TopLeft;
         body.raycastTarget = false;
         body.richText = true;
@@ -101,14 +77,15 @@ internal static class CreditsPanelUI
         body.rectTransform.anchorMax = new Vector2(1f, 1f);
         body.rectTransform.pivot = new Vector2(0.5f, 1f);
         body.rectTransform.anchoredPosition = Vector2.zero;
-        float contentHeight = body.GetPreferredValues(Credits, 496f, Mathf.Infinity).y;
-        body.rectTransform.sizeDelta = new Vector2(0f, Mathf.Max(330f, contentHeight + 14f));
+        GameText.Bind(body, "Credits.Body");
+        var fitter = body.gameObject.AddComponent<ContentSizeFitter>();
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
         var track = ChildRect("CreditsScrollbar", rect);
         track.anchorMin = new Vector2(1f, 0f);
         track.anchorMax = new Vector2(1f, 1f);
-        track.offsetMin = new Vector2(-47f, 68f);
-        track.offsetMax = new Vector2(-39f, -78f);
+        track.offsetMin = new Vector2(-48f, 68f);
+        track.offsetMax = new Vector2(-30f, -78f);
         var trackImage = track.gameObject.AddComponent<Image>();
         trackImage.color = new Color(0.4f, 0.21f, 0.08f, 0.22f);
         var slidingArea = ChildRect("SlidingArea", track);
@@ -121,6 +98,7 @@ internal static class CreditsPanelUI
         scrollbar.targetGraphic = handleImage;
         scrollbar.handleRect = handle;
         scrollbar.direction = Scrollbar.Direction.BottomToTop;
+        ScrollbarSkin.Apply(scrollbar, settings != null ? settings.GetComponentInChildren<Slider>(true) : null);
 
         var scroll = viewport.gameObject.AddComponent<ScrollRect>();
         scroll.viewport = viewport;
@@ -135,6 +113,7 @@ internal static class CreditsPanelUI
 
         var back = MakeButton("CloseCredits", rect, "Zurück", menu != null ? menu.CreditsStyle : null,
             menu != null ? menu.CreditsBackIcon : null);
+        GameText.Bind(back.GetComponentInChildren<TMP_Text>(true), "Menu.Back");
         var backRect = (RectTransform)back.transform;
         backRect.anchorMin = backRect.anchorMax = new Vector2(1f, 0f);
         backRect.pivot = new Vector2(1f, 0f);

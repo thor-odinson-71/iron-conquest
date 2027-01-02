@@ -1,0 +1,9 @@
+{
+  "language": "en",
+  "texts": {
+    "Menu.Title": "Localization",
+    "Menu.Play": "Play",
+    "Status.Amount": "Amount: {0:N2}",
+    "Status.Hidden": ""
+  }
+}

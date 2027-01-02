@@ -1,0 +1,521 @@
+{
+  "Assets/Scripts/GameManager.cs": [
+    [
+      "using UnityEngine;",
+      "using UnityEngine;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "    private void Start()\n    {",
+      "    private IsleOfByte.Localization.IAppLocalization languageSubscription;\n\n    private void OnDestroy()\n    {\n        if (languageSubscription != null) languageSubscription.SettingsChanged -= OnLanguageChanged;\n    }\n\n    private void OnLanguageChanged(object sender, System.EventArgs args)\n    {\n        map?.RefreshLocalizedNames();\n        RefreshActionUI();\n    }\n\n    private void Start()\n    {\n        languageSubscription = GameLocalization.Service;\n        languageSubscription.SettingsChanged += OnLanguageChanged;",
+      1
+    ],
+    [
+      "$\"Armeen erhalten ({armiesToPlace})\"",
+      "GameText.Get(\"Action.Receive\", armiesToPlace)",
+      1
+    ],
+    [
+      "$\"Startarmee setzen ({remaining})\"",
+      "GameText.Get(\"Action.Initial\", remaining)",
+      1
+    ],
+    [
+      "$\"Platzieren ({armiesToPlace})\"",
+      "GameText.Get(\"Action.Place\", armiesToPlace)",
+      1
+    ],
+    [
+      "\"Angriff beenden\"",
+      "GameText.Get(\"Action.EndAttack\")",
+      1
+    ],
+    [
+      "\"Stationieren beenden\"",
+      "GameText.Get(\"Action.EndRegroup\")",
+      1
+    ],
+    [
+      "\"Runde beenden\"",
+      "GameText.Get(\"Action.EndTurn\")",
+      1
+    ],
+    [
+      "\"Aktion\"",
+      "GameText.Get(\"Action.Default\")",
+      1
+    ],
+    [
+      "\"Menü nach Aktion\"",
+      "GameText.Get(\"Action.MenuPending\")",
+      1
+    ],
+    [
+      "\"Spielstand\"",
+      "GameText.Get(\"Save.Title\")",
+      5
+    ],
+    [
+      "\"Speichern fehlgeschlagen.\"",
+      "GameText.Get(\"Save.Failed\")",
+      1
+    ],
+    [
+      "\"Spielstand gespeichert.\"",
+      "GameText.Get(\"Save.Success\")",
+      1
+    ],
+    [
+      "\"Laden fehlgeschlagen.\"",
+      "GameText.Get(\"Save.LoadFailed\")",
+      1
+    ],
+    [
+      "\"Spielstand konnte nicht geladen werden.\"",
+      "GameText.Get(\"Save.LoadFailed\")",
+      1
+    ],
+    [
+      "infoPopup?.Show(loadIcon, GameText.Get(\"Save.Title\"), \"Spielstand geladen.\", 2f);",
+      "infoPopup?.Show(loadIcon, GameText.Get(\"Save.Title\"), GameText.Get(\"Save.Loaded\"), 2f);",
+      1
+    ],
+    [
+      "\"Du hast keine Territorien mehr. Alle Armeen wurden vernichtet.\"",
+      "GameText.Get(\"Result.Eliminated\")",
+      1
+    ],
+    [
+      "\"Bonuskarten einlösen\"",
+      "GameText.Get(\"Card.Trade\")",
+      1
+    ],
+    [
+      "\"Du hast die Weltherrschaft errungen.\"",
+      "GameText.Get(\"Result.World\")",
+      1
+    ],
+    [
+      "else infoText = \"Erringe die Weltherrschaft und erobere alle Gebiete.\";",
+      "else infoText = GameText.Get(\"Mission.World\");",
+      1
+    ],
+    [
+      "$\"{player.displayName} tauscht Karten ein und erhält {bonus} Armeen.\", 2.0f",
+      "GameText.Get(\"Card.TradeResult\", player.displayName, bonus), 2.0f",
+      1
+    ],
+    [
+      "source.displayName,\n            target.displayName,\n            result.attackDice",
+      "GameText.Territory(source),\n            GameText.Territory(target),\n            result.attackDice",
+      1
+    ],
+    [
+      "    private string BuildAttackResultText(AttackRollResult result)\n    {\n        string attacker = result.source.owner.displayName;\n        string targetName = result.target.displayName;\n\n        if (result.territoryWillBeConquered)\n            return $\"{targetName} wurde von {attacker} erobert.\";\n\n        if (result.attackerCanNoLongerAttack)\n            return $\"{targetName} hat den Angriff von {attacker} erfolgreich abgewehrt.\";\n\n        if (result.targetLosses > result.sourceLosses)\n        {\n            return $\"{targetName} verliert {FormatArmyLoss(result.targetLosses)}, während {attacker} nur {FormatArmyLoss(result.sourceLosses)} einbüßt.\";\n        }\n\n        if (result.sourceLosses > result.targetLosses)\n        {\n            return $\"{targetName} verliert {FormatArmyLoss(result.targetLosses)}, wobei {attacker} {FormatArmyLoss(result.sourceLosses)} eingebüßt hat.\";\n        }\n\n        return $\"{targetName} und {attacker} verlieren jeweils {FormatArmyLoss(result.sourceLosses)}.\";\n    }\n    private string FormatArmyLoss(int count)\n    {\n        if (count <= 0)\n            return \"keine Armeen\";\n\n        if (count == 1)\n            return \"1 Armee\";\n\n        return $\"{count} Armeen\";\n    }\n",
+      "    private string BuildAttackResultText(AttackRollResult result)\n    {\n        string attacker = result.source.owner.displayName;\n        string targetName = GameText.Territory(result.target);\n        if (result.territoryWillBeConquered)\n            return GameText.Get(\"Combat.Conquered\", targetName, attacker);\n        if (result.attackerCanNoLongerAttack)\n            return GameText.Get(\"Combat.Repelled\", targetName, attacker);\n        return GameText.Get(\"Combat.Losses\", targetName, result.targetLosses, attacker, result.sourceLosses);\n    }\n",
+      1
+    ],
+    [
+      "map.ShowActionPair(selectedRegroupSource, selectedRegroupTarget, \"Stationieren\", false)",
+      "map.ShowActionPair(selectedRegroupSource, selectedRegroupTarget, \"Phase.Regroup\", false)",
+      1
+    ],
+    [
+      "map.ShowActionPair(source, target, $\"Stationiert: {moveArmies} Armeen\", false);",
+      "map.ShowActionPair(source, target, \"Phase.Moved\", false, movedArmies: moveArmies);",
+      1
+    ],
+    [
+      "map.ShowActionPair(source, target, $\"Stationiert: {moveArmies} Armeen\", false, GameHelper.IsAIPlayer());",
+      "map.ShowActionPair(source, target, \"Phase.Moved\", false, GameHelper.IsAIPlayer(), moveArmies);",
+      1
+    ],
+    [
+      "\"Angriff\", true",
+      "\"Phase.Attack\", true",
+      2
+    ],
+    [
+      "\"Nach Eroberung stationieren\", false",
+      "\"Phase.PostConquest\", false",
+      1
+    ],
+    [
+      "\"Dein Auftrag wurde erfüllt.\\n\\n\" + winner.victoryCondition.description",
+      "GameText.Get(\"Result.Mission\") + \"\\n\\n\" + GameText.Mission(winner.victoryCondition)",
+      1
+    ],
+    [
+      "currentPlayer.victoryCondition.description",
+      "GameText.Mission(currentPlayer.victoryCondition)",
+      4
+    ]
+  ],
+  "Assets/Scripts/Map.cs": [
+    [
+      "using System.Collections.Generic;",
+      "using System.Collections.Generic;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "    private string actionLabel;",
+      "    private string actionLabel;\n    private int? actionMovedArmies;",
+      1
+    ],
+    [
+      "bool center = false)\n    {\n        if (source == null",
+      "bool center = false, int? movedArmies = null)\n    {\n        if (source == null",
+      1
+    ],
+    [
+      "actionLabel = label;",
+      "actionLabel = label;\n        actionMovedArmies = movedArmies;",
+      1
+    ],
+    [
+      "sidebarBonuses, selectedTerritory, actionTarget, actionLabel);",
+      "sidebarBonuses, selectedTerritory, actionTarget, actionLabel == null ? null :\n                (actionMovedArmies.HasValue ? GameText.Get(actionLabel, actionMovedArmies.Value) : GameText.Get(actionLabel)));",
+      1
+    ],
+    [
+      "instance.SetName(territory.displayName);",
+      "instance.SetName(GameText.Territory(territory));",
+      1
+    ],
+    [
+      "    public string GetTerritoryDisplayName(string territoryId)",
+      "    public void RefreshLocalizedNames()\n    {\n        foreach (var pair in nameLabels)\n            if (pair.Value != null && territoryById.TryGetValue(pair.Key, out var territory))\n                pair.Value.SetName(GameText.Territory(territory));\n        UpdateSelectedTerritoryName();\n    }\n\n    public string GetTerritoryDisplayName(string territoryId)",
+      1
+    ],
+    [
+      "return territory.displayName;",
+      "return GameText.Territory(territory);",
+      1
+    ],
+    [
+      "selectedTerritoryNameText.text = selectedTerritory.displayName",
+      "selectedTerritoryNameText.text = GameText.Territory(selectedTerritory)",
+      1
+    ],
+    [
+      "$\"Armeen: {selectedTerritory.armyCount}\"",
+      "GameText.Get(\"Sidebar.ArmyCount\", selectedTerritory.armyCount)",
+      1
+    ],
+    [
+      "$\"Eigentümer: {selectedTerritory.owner?.displayName ?? \"–\"}\"",
+      "GameText.Get(\"Sidebar.Owner\", selectedTerritory.owner?.displayName ?? \"–\")",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/BattleSidebarUI.cs": [
+    [
+      "using System.Collections.Generic;",
+      "using System.Collections.Generic;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "$\"Gebiete: {owned.Length}/{territories.Length}\\nArmeen: {owned.Sum(t => t.armyCount)}\\nKontinente: {continents}\\nKarten: {active.bonusCards?.Count ?? 0}\"",
+      "GameText.Get(\"Sidebar.Statistics\", owned.Length, territories.Length, owned.Sum(t => t.armyCount), continents, active.bonusCards?.Count ?? 0)",
+      1
+    ],
+    [
+      "\"Kein Gebiet ausgewählt\"",
+      "GameText.Get(\"Sidebar.NoSelection\")",
+      1
+    ],
+    [
+      "selected.displayName",
+      "GameText.Territory(selected)",
+      2
+    ],
+    [
+      "target.displayName",
+      "GameText.Territory(target)",
+      1
+    ],
+    [
+      "{selected.armyCount} Armeen",
+      "{GameText.Get(\"Sidebar.ArmyCount\", selected.armyCount)}",
+      1
+    ],
+    [
+      "{target.armyCount} Armeen",
+      "{GameText.Get(\"Sidebar.ArmyCount\", target.armyCount)}",
+      1
+    ],
+    [
+      "$\"Eigentümer: {selected.owner?.displayName ?? \"–\"}\\nArmeen: {selected.armyCount}\"",
+      "GameText.Get(\"Sidebar.Owner\", selected.owner?.displayName ?? \"–\") + \"\\n\" + GameText.Get(\"Sidebar.ArmyCount\", selected.armyCount)",
+      1
+    ],
+    [
+      "$\"{ContinentName(focus.continentEnum)}\\nBesitz: {held}/{continent.Length}\\nKontinentbonus: +{bonus}\\nFeindliche Nachbarn: {hostile}/{neighbors.Length}\"",
+      "GameText.Get(\"Sidebar.Details\", GameText.ContinentName(focus.continentEnum), held, continent.Length, bonus, hostile, neighbors.Length)",
+      1
+    ],
+    [
+      "    private static string ContinentName(Continent c)\n    {\n        switch (c)\n        {\n            case Continent.NorthAmerica: return \"Nordamerika\";\n            case Continent.SouthAmerica: return \"Südamerika\";\n            case Continent.Europe: return \"Europa\";\n            case Continent.Africa: return \"Afrika\";\n            case Continent.Asia: return \"Asien\";\n            case Continent.Australia: return \"Australien\";\n            default: return c.ToString();\n        }\n    }\n\n",
+      "",
+      1
+    ],
+    [
+      "\"Spielübersicht\"",
+      "GameText.Get(\"Phase.Overview\")",
+      2
+    ],
+    [
+      "\"Startaufstellung\"",
+      "GameText.Get(\"Phase.Initial\")",
+      1
+    ],
+    [
+      "\"Verstärkung\"",
+      "GameText.Get(\"Phase.Reinforcement\")",
+      1
+    ],
+    [
+      "\"Platzieren\"",
+      "GameText.Get(\"Phase.Place\")",
+      1
+    ],
+    [
+      "\"Angriff\"",
+      "GameText.Get(\"Phase.Attack\")",
+      1
+    ],
+    [
+      "\"Stationieren\"",
+      "GameText.Get(\"Phase.Regroup\")",
+      1
+    ],
+    [
+      "\"Zugende\"",
+      "GameText.Get(\"Phase.End\")",
+      1
+    ]
+  ],
+  "Assets/Scripts/Player/PlayerSetupUI.cs": [
+    [
+      "using System.Collections.Generic;",
+      "using System.Collections.Generic;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "        setupVictoryMode = GameManager.Instance.VictoryMode;",
+      "        GameText.Options(victoryModeDropdown, \"Settings.Victory.Missions\", \"Settings.Victory.WorldDomination\");\n        GameText.Options(aiDifficultyDropdown, \"Settings.Difficulty.Easy\", \"Settings.Difficulty.Normal\",\n            \"Settings.Difficulty.Hard\", \"Settings.Difficulty.Random\");\n        setupVictoryMode = GameManager.Instance.VictoryMode;",
+      1
+    ],
+    [
+      "index == 0 ? $\"Spieler {index + 1}\" : $\"KI {index + 1}\"",
+      "index == 0 ? GameText.Get(\"Setup.PlayerName\", index + 1) : GameText.Get(\"Setup.AIName\", index + 1)",
+      1
+    ]
+  ],
+  "Assets/Scripts/Player/PlayerSetupRowUI.cs": [
+    [
+      "using TMPro;",
+      "using TMPro;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "\"Mensch\"",
+      "GameText.Get(\"Setup.Human\")",
+      1
+    ],
+    [
+      "\"KI · Zufällig\"",
+      "GameText.Get(\"Setup.Random\")",
+      1
+    ],
+    [
+      "\"KI · Unbekannt\"",
+      "GameText.Get(\"Setup.Hidden\")",
+      1
+    ],
+    [
+      "\"KI · Leicht\"",
+      "GameText.Get(\"Setup.Easy\")",
+      1
+    ],
+    [
+      "\"KI · Klassisch\"",
+      "GameText.Get(\"Setup.Classic\")",
+      1
+    ],
+    [
+      "profile.Id==\"alexander\" ? \"KI · Alexander\" : \"KI · \"+profile.Name",
+      "GameText.Get(\"Setup.Character\", profile.Id==\"alexander\" ? \"Alexander\" : profile.Name)",
+      1
+    ],
+    [
+      "if (!wasHuman) player.displayName=\"Spieler \"+OpponentRoster.SlotLabel(player).Substring(3);",
+      "if (!wasHuman) player.displayName=GameText.Get(\"Setup.PlayerName\", player.id != null && player.id.StartsWith(\"player_\", StringComparison.Ordinal) ? player.id.Substring(7) : player.id);",
+      1
+    ],
+    [
+      "easyOnly && player.controlType==PlayerControlType.AI &&\n            player.opponentMode!=OpponentMode.Classic ? OpponentRoster.SlotLabel(player) : OpponentRoster.SetupLabel(player)",
+      "player.controlType == PlayerControlType.AI && player.opponentMode != OpponentMode.Classic &&\n            (easyOnly || player.opponentMode != OpponentMode.Selected)\n            ? GameText.Get(\"Setup.AIName\", player.id != null && player.id.StartsWith(\"player_\", StringComparison.Ordinal) ? player.id.Substring(7) : player.id)\n            : OpponentRoster.SetupLabel(player)",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/DiceRollPanelUI.cs": [
+    [
+      "using System;",
+      "using System;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "$\"{attackerName} greift {defenderName} an\"",
+      "GameText.Get(\"Combat.Title\", attackerName, defenderName)",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/ArmyMoveDialog.cs": [
+    [
+      "using System;",
+      "using System;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "sourceText.text = source.displayName",
+      "sourceText.text = GameText.Territory(source)",
+      1
+    ],
+    [
+      "targetText.text = target.displayName",
+      "targetText.text = GameText.Territory(target)",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/BonusCardUI.cs": [
+    [
+      "using TMPro;",
+      "using TMPro;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "\"Joker\"",
+      "GameText.Get(\"Card.Wild\")",
+      1
+    ],
+    [
+      "string.IsNullOrWhiteSpace(card.territoryName)\n            ? GameManager.Instance.Map.GetTerritoryDisplayName(card.territoryId)\n            : card.territoryName",
+      "GameText.Territory(card.territoryId, card.territoryName)",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/BonusCardRewardPanelUI.cs": [
+    [
+      "using System;",
+      "using System;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "territoryNameText.text = card.territoryName",
+      "territoryNameText.text = card.type == BonusCardType.Wildcard ? GameText.Get(\"Card.Wild\") : GameText.Territory(card.territoryId, card.territoryName)",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/WinAndLostPanelUI.cs": [
+    [
+      "using System;",
+      "using System;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "\"Gewonnen\"",
+      "GameText.Get(\"Panel.Won\")",
+      1
+    ],
+    [
+      "\"Verloren\"",
+      "GameText.Get(\"Panel.Lost\")",
+      1
+    ],
+    [
+      "\"Spielstatus\"",
+      "GameText.Get(\"Panel.Status\")",
+      1
+    ],
+    [
+      "\"Gegner enthüllt\"",
+      "GameText.Get(\"Panel.Opponents\")",
+      1
+    ]
+  ],
+  "Assets/Scripts/Helper/LogicHelper.cs": [
+    [
+      "using UnityEngine;",
+      "using UnityEngine;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "$\"\\n{bonus.continent}: +{bonus.bonusArmies}\"",
+      "$\"\\n{GameText.ContinentName(bonus.continent)}: +{bonus.bonusArmies}\"",
+      1
+    ],
+    [
+      "\"\\nKeine Kontinentboni\"",
+      "\"\\n\" + GameText.Get(\"Round.None\")",
+      1
+    ],
+    [
+      "$\"Territorien: {ownedTerritories} → +{territoryArmies}\\n\" +\n            $\"Kontinente:{continentText}\\n\\n\" +\n            $\"Gesamt: {total} Armeen\"",
+      "GameText.Get(\"Round.Territories\", ownedTerritories, territoryArmies) + \"\\n\" +\n            GameText.Get(\"Round.Continents\") + continentText + \"\\n\\n\" +\n            GameText.Get(\"Round.Total\", total)",
+      1
+    ]
+  ],
+  "Assets/Scripts/UI/CreditsPanelUI.cs": [
+    [
+      "using System;",
+      "using System;\nusing IronConquest.Localization;",
+      1
+    ],
+    [
+      "new Vector2(-47f, 68f)",
+      "new Vector2(-48f, 68f)",
+      1
+    ],
+    [
+      "new Vector2(-39f, -78f)",
+      "new Vector2(-30f, -78f)",
+      1
+    ],
+    [
+      "scrollbar.direction = Scrollbar.Direction.BottomToTop;",
+      "scrollbar.direction = Scrollbar.Direction.BottomToTop;\n        ScrollbarSkin.Apply(scrollbar, settings != null ? settings.GetComponentInChildren<Slider>(true) : null);",
+      1
+    ],
+    [
+      "var rect = (RectTransform)button.transform;\n        rect.anchorMin",
+      "GameText.Bind(button.GetComponentInChildren<TMP_Text>(true), \"Menu.Credits\");\n        var rect = (RectTransform)button.transform;\n        rect.anchorMin",
+      1
+    ],
+    [
+      "title.alignment = TextAlignmentOptions.Center;",
+      "title.alignment = TextAlignmentOptions.Center;\n        GameText.Bind(title, \"Menu.Credits\");",
+      1
+    ],
+    [
+      "var backRect = (RectTransform)back.transform;",
+      "GameText.Bind(back.GetComponentInChildren<TMP_Text>(true), \"Menu.Back\");\n        var backRect = (RectTransform)back.transform;",
+      1
+    ],
+    [
+      "    private const string Credits =\n        \"<b>Entwicklung & Gestaltung</b>\\n\" +\n        \"Isle of Byte\\n\" +\n        \"Grafiken: Eigenentwicklung und KI-unterstützte Gestaltung\\n\" +\n        \"KI-Strategie, neue Spielgeräusche und Musiksignale: mit OpenAI-Unterstützung\\n\\n\" +\n        \"<b>Hintergrundmusik – Crown & Compass</b>\\n\" +\n        \"Original-Soundtrack für Iron Conquest · Isle of Byte / OpenAI Sound\\n\" +\n        \"The Council of Kings\\n\" +\n        \"Across the Continents\\n\" +\n        \"Banners at Dawn\\n\" +\n        \"The Meridian\\n\" +\n        \"The Gilded Hall\\n\" +\n        \"The Watch at Dusk\\n\" +\n        \"The Royal Standard\\n\" +\n        \"\\n<b>Historische Musikaufnahmen</b>\\n\" +\n        \"Frühere Versionen verwendeten Aufnahmen von freesound_community, JuliusH und Nesrality. Die vier freesound_community-Titel stammen vermutlich vom United States Army Old Guard Fife and Drum Corps. Vielen Dank an die Künstler. Die ursprünglichen Aufnahmen wurden ersetzt.\\n\\n\" +\n        \"<b>Schriftgestaltung</b>\\n\" +\n        \"Cinzel & Cinzel Decorative – Natanael Gama\\n\" +\n        \"Cormorant Garamond – Christian Thalmann / Cormorant Project Authors\\n\" +\n        \"EB Garamond – Georg Duffner und Octavio Pardo\\n\" +\n        \"Montagu Slab – Florian Karsten\\n\" +\n        \"Liberation Sans – Google / Red Hat und Mitwirkende\\n\\n\" +\n        \"<b>Historische Soundeffekte</b>\\n\" +\n        \"Die ursprüngliche Version verwendete u. a. Effekte von abstraktgeneriert und Francisco Julio Rayol Santos. Danke an beide Künstler. Die Effekte wurden inzwischen ersetzt.\\n\\n\" +\n        \"<b>Vielen Dank an alle Mitwirkenden.</b>\\n\" +\n        \"Quellen, Lizenzen und Prüfstatus: CREDITS.md / THIRD_PARTY_NOTICES.md.\";\n\n",
+      "",
+      1
+    ],
+    [
+      "bodyTemplate, Credits, 17f",
+      "bodyTemplate, GameText.Get(\"Credits.Body\"), 17f",
+      1
+    ],
+    [
+      "float contentHeight = body.GetPreferredValues(Credits, 496f, Mathf.Infinity).y;\n        body.rectTransform.sizeDelta = new Vector2(0f, Mathf.Max(330f, contentHeight + 14f));",
+      "GameText.Bind(body, \"Credits.Body\");\n        var fitter = body.gameObject.AddComponent<ContentSizeFitter>();\n        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;",
+      1
+    ]
+  ]
+}

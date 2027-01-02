@@ -6,7 +6,7 @@ die() { printf 'ABBRUCH: %s\n' "$*" >&2; exit 1; }
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 version="${1:-1.0.0}"
 buildroot="${2:-$HOME/Builds/IronConquest/v$version}"
-[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Version muss X.Y.Z sein."
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]] || die "Version muss X.Y.Z oder X.Y.Z-rc.N sein."
 [[ -d "$buildroot" ]] || die "Build-Verzeichnis fehlt: $buildroot"
 buildroot="$(cd -- "$buildroot" && pwd -P)"
 out="$buildroot/distribution"
@@ -18,14 +18,16 @@ for notice in LICENSE LICENSE_SCOPE.md MEDIA_LICENSE.md THIRD_PARTY_NOTICES.md C
     [[ -s "$root/$notice" ]] || die "Lizenz-/Credit-Datei fehlt: $notice"
 done
 [[ -d "$root/Licenses" ]] || die "Licenses fehlt."
-[[ -s "$root/Tools/Release/RELEASE_NOTES.md" ]] || die "RELEASE_NOTES.md fehlt."
-grep -Fxq "# Iron Conquest v$version" "$root/Tools/Release/RELEASE_NOTES.md" || die "Release Notes passen nicht zur Version."
+notes="$root/Tools/Release/RELEASE_NOTES.md"
+[[ "$version" != *-rc.* ]] || notes="$root/Tools/Release/RELEASE_NOTES_$version.md"
+[[ -s "$notes" ]] || die "RELEASE_NOTES.md fehlt."
+grep -Fxq "# Iron Conquest v$version" "$notes" || die "Release Notes passen nicht zur Version."
 python3 "$root/Tools/Release/preflight-release.py" || die "Quellbaum-Preflight fehlgeschlagen."
 python3 - "$root" "$buildroot" "$version" <<'PY'
 from pathlib import Path
 import re, sys
 root, build = map(Path, sys.argv[1:3])
-version = sys.argv[3]
+version = sys.argv[3].split("-rc.", 1)[0]
 settings = (root / 'ProjectSettings/ProjectSettings.asset').read_text(encoding='utf-8')
 for key, expected in [('companyName', 'Isle of Byte'), ('productName', 'Iron Conquest'), ('bundleVersion', version)]:
     match = re.search(r'^\s*' + key + r':\s*(.*?)\s*$', settings, re.M)
@@ -111,7 +113,7 @@ print('PASS archive layout and executable permissions')
 PY
     rm -rf -- "$destination"
 done
-cp -- "$root/Tools/Release/RELEASE_NOTES.md" "$stage/output/RELEASE_NOTES.md"
+cp -- "$notes" "$stage/output/RELEASE_NOTES.md"
 (cd "$stage/output" && sha256sum IronConquest-v"$version"-{linux-x64,windows-x64}.zip > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
 mkdir -- "$out" || die "Ziel existiert bereits: $out"
 mv -- "$stage/output/"* "$out/"

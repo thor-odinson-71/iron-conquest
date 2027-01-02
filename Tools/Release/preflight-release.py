@@ -50,13 +50,19 @@ def main():
                  'Licenses/CC-BY-4.0.txt', 'Packages/manifest.json',
                  'Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt'}
     for p in sorted(mandatory-paths): err('Required source/notice missing: '+p)
+    localization_ok = False
+    if (ROOT / 'Packages/com.isleofbyte.localization.unity').exists():
+        localization_ok = subprocess.run([sys.executable, str(ROOT/'Tools/Release/prepare-rc110.py'), '--check']).returncode == 0
+        if not localization_ok: err('Embedded localization package verification failed')
+    elif re.search(r'^\s*bundleVersion: 1\.1\.0\s*$', (ROOT/'ProjectSettings/ProjectSettings.asset').read_text(), re.M):
+        err('Embedded localization package missing')
     # Check actual working-tree bytes, not a staged snapshot.
     for p in sorted(paths):
         path = ROOT/p
         parts = PurePosixPath(p).parts
         suffix = path.suffix.lower()
         if (parts[0].lower() in FORBIDDEN_ROOT or p.lower().startswith('assets/_recovery/')
-            or p.lower() == 'assets/_recovery.meta' or suffix in FORBIDDEN_EXT
+            or p.lower() == 'assets/_recovery.meta' or (suffix in FORBIDDEN_EXT and not (localization_ok and p == 'Packages/com.isleofbyte.localization.unity/Plugins/IsleOfByte.Localization.Core.dll'))
             or path.name.lower() == '.env' or path.name.lower().startswith('.env.')):
             err('Excluded binary, cache or potentially private path: '+p)
         if path.is_symlink() or not path.is_file():

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using IronConquest.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
@@ -26,6 +27,8 @@ public class Map : MonoBehaviour
     [Header("Zoom")]
     [SerializeField] private float zoomStep = 0.15f;
     [SerializeField] private float maxZoom = 3f;
+    [Tooltip("Keep territory names visible at the fitted overview zoom.")]
+    [SerializeField] private bool showNamesAtOverview = true;
     [SerializeField] private float nameLabelShowZoom = 1.0f;
 
     [Header("Pan")]
@@ -60,6 +63,9 @@ public class Map : MonoBehaviour
     [SerializeField] private TextMeshProUGUI selectedTerritoryArmyText;
     [SerializeField] private TextMeshProUGUI selectedTerritoryOwnerText;
     private Texture2D visibleMapTexture;
+    private MapContrastService mapContrast;
+    private bool mapContrastDirty = true;
+    private Vector2 lastContrastMapSize;
     private Texture2D highlightTexture;
     private Texture2D neighborTexture;
 
@@ -83,6 +89,7 @@ public class Map : MonoBehaviour
     private BattleSidebarUI sidebar;
     private TerritoryData actionTarget;
     private string actionLabel;
+    private int? actionMovedArmies;
     private Player sidebarPlayer;
     private GameState sidebarState;
     private IReadOnlyList<ContinentBonus> sidebarBonuses;
@@ -108,6 +115,12 @@ public class Map : MonoBehaviour
         mapRootRect.pivot = new Vector2(0.5f, 0.5f);
 
         CacheVisibleMapTexture();
+        if (visibleMapTexture != null && visibleMapTexture.isReadable)
+        {
+            try { mapContrast = new MapContrastService(visibleMapImage, visibleMapTexture); }
+            catch (UnityException ex) { Debug.LogWarning("Map contrast: " + ex.Message); }
+        }
+        else Debug.LogWarning("Map contrast: visible map texture must be readable.");
         LoadTerritoryData();
         CacheTerritoryPixels();
         BuildTerritoryPixelCache();
@@ -131,6 +144,7 @@ public class Map : MonoBehaviour
     {
         SyncVisualLayers();
         CreateTerritoryUI();
+        mapContrastDirty = true;
         // AssignTestOwners();
         UpdateNameLabelVisibility();
         ClearSelectedTerritoryName();
@@ -248,6 +262,7 @@ public class Map : MonoBehaviour
         if (armyBadges.TryGetValue(territoryId, out TerritoryArmyBadgeUI badge))
         {
             badge.SetColor(playerColor);
+            mapContrastDirty = true;
         }
     }
     private void PrintJsonPosition(string fieldName)
@@ -389,16 +404,26 @@ public class Map : MonoBehaviour
         RectTransform rect = instance.GetComponent<RectTransform>();
 
         rect.anchoredPosition = GetLocalMapPosition(point);
-        instance.SetName(territory.displayName);
+        instance.SetName(GameText.Territory(territory));
 
         GameHelper.Log($"NameLabel {territory.id} at {rect.anchoredPosition} from ({point.x:F3}, {point.y:F3})");
 
         nameLabels[territory.id] = instance;
     }
+    public void RefreshLocalizedNames()
+    {
+        foreach (var pair in nameLabels)
+            if (pair.Value != null && territoryById.TryGetValue(pair.Key, out var territory))
+                pair.Value.SetName(GameText.Territory(territory));
+        mapContrastDirty = true;
+        UpdateNameLabelVisibility();
+        UpdateSelectedTerritoryName();
+    }
+
     public string GetTerritoryDisplayName(string territoryId)
     {
         if (territoryById.TryGetValue(territoryId, out TerritoryData territory))
-            return territory.displayName;
+            return GameText.Territory(territory);
 
         return territoryId;
     }
@@ -471,6 +496,7 @@ public class Map : MonoBehaviour
         {
             badge.SetArmyCount(newCount);
             badge.SetIcon(GetArmySpriteForCount(newCount));
+            mapContrastDirty = true;
         }
         UpdateSelectedTerritoryName();
     }
@@ -713,10 +739,29 @@ public class Map : MonoBehaviour
 
     private void LateUpdate()
     {
+        RefreshMapContrastIfNeeded();
         if (selectedTerritoryPreviewTexture == null) return;
         RectTransform area = previewArea != null ? previewArea : selectedTerritoryPreviewBox;
         if (area != null && area.rect.size != lastPreviewSize)
             ResizePreviewRawImage(selectedTerritoryPreviewTexture.width, selectedTerritoryPreviewTexture.height);
+    }
+
+    private void RefreshMapContrastIfNeeded()
+    {
+        if (mapContrast == null || visibleMapImage == null) return;
+        Vector2 size = visibleMapImage.rectTransform.rect.size;
+        if (!mapContrastDirty && size == lastContrastMapSize) return;
+        if (size.x <= 0f || size.y <= 0f) return;
+
+        // Finish text and HorizontalLayoutGroup sizing before sampling.
+        Canvas.ForceUpdateCanvases();
+        lastContrastMapSize = visibleMapImage.rectTransform.rect.size;
+        mapContrastDirty = false;
+        mapContrast.SetOverlays(neighborOverlay, neighborPixels, highlightOverlay, highlightPixels);
+        foreach (var label in nameLabels.Values)
+            if (label != null) label.ApplyMapContrast(mapContrast);
+        foreach (var badge in armyBadges.Values)
+            if (badge != null) badge.ApplyMapContrast(mapContrast);
     }
 
     private void OnDestroy()
@@ -796,6 +841,7 @@ public class Map : MonoBehaviour
 
         neighborTexture.SetPixels32(neighborPixels);
         neighborTexture.Apply();
+        mapContrastDirty = true;
 
         neighborOverlay.texture = neighborTexture;
     }
@@ -828,6 +874,7 @@ public class Map : MonoBehaviour
 
         highlightTexture.SetPixels32(highlightPixels);
         highlightTexture.Apply();
+        mapContrastDirty = true;
 
         highlightOverlay.texture = highlightTexture;
     }
@@ -874,12 +921,13 @@ public class Map : MonoBehaviour
 
     // Unlike candidate selection, an active action paints exactly its two endpoints.
     public void ShowActionPair(TerritoryData source, TerritoryData target, string label, bool attack,
-        bool center = false)
+        bool center = false, int? movedArmies = null)
     {
         if (source == null || target == null || source == target) return;
         selectedTerritory = source;
         actionTarget = target;
         actionLabel = label;
+        actionMovedArmies = movedArmies;
         UpdateHighlight();
         if (neighborTexture != null && neighborPixels != null)
         {
@@ -893,6 +941,7 @@ public class Map : MonoBehaviour
             }
             neighborTexture.SetPixels32(neighborPixels);
             neighborTexture.Apply();
+            mapContrastDirty = true;
         }
         UpdateSelectedTerritoryPreview();
         UpdateSelectedTerritoryName();
@@ -910,7 +959,8 @@ public class Map : MonoBehaviour
     private void RefreshSidebar()
     {
         sidebar?.Refresh(sidebarPlayer, sidebarState, territoryById.Values,
-            sidebarBonuses, selectedTerritory, actionTarget, actionLabel);
+            sidebarBonuses, selectedTerritory, actionTarget, actionLabel == null ? null :
+                (actionMovedArmies.HasValue ? GameText.Get(actionLabel, actionMovedArmies.Value) : GameText.Get(actionLabel)));
     }
 
     private void UpdateSelectedTerritoryName()
@@ -918,9 +968,9 @@ public class Map : MonoBehaviour
         RefreshSidebar();
         if (selectedTerritory != null)
         {
-            if (selectedTerritoryNameText != null) selectedTerritoryNameText.text = selectedTerritory.displayName;
-            if (selectedTerritoryArmyText != null) selectedTerritoryArmyText.text = $"Armeen: {selectedTerritory.armyCount}";
-            if (selectedTerritoryOwnerText != null) selectedTerritoryOwnerText.text = $"Eigentümer: {selectedTerritory.owner?.displayName ?? "–"}";
+            if (selectedTerritoryNameText != null) selectedTerritoryNameText.text = GameText.Territory(selectedTerritory);
+            if (selectedTerritoryArmyText != null) selectedTerritoryArmyText.text = GameText.Get("Sidebar.ArmyCount", selectedTerritory.armyCount);
+            if (selectedTerritoryOwnerText != null) selectedTerritoryOwnerText.text = GameText.Get("Sidebar.Owner", selectedTerritory.owner?.displayName ?? "–");
         }
     }
     private void ClearSelectedTerritoryName()
@@ -940,6 +990,7 @@ public class Map : MonoBehaviour
         {
             highlightTexture.SetPixels32(highlightPixels);
             highlightTexture.Apply();
+            mapContrastDirty = true;
             return;
         }
 
@@ -961,6 +1012,7 @@ public class Map : MonoBehaviour
 
         highlightTexture.SetPixels32(highlightPixels);
         highlightTexture.Apply();
+        mapContrastDirty = true;
     }
     private void UpdateNeighbors(NeighborDisplayMode mode, Player currentPlayer)
     {
@@ -973,6 +1025,7 @@ public class Map : MonoBehaviour
         {
             neighborTexture.SetPixels32(neighborPixels);
             neighborTexture.Apply();
+            mapContrastDirty = true;
             return;
         }
 
@@ -999,6 +1052,7 @@ public class Map : MonoBehaviour
 
         neighborTexture.SetPixels32(neighborPixels);
         neighborTexture.Apply();
+        mapContrastDirty = true;
     }
     private void ClearNeighbors()
     {
@@ -1008,6 +1062,7 @@ public class Map : MonoBehaviour
         ClearNeighborPixels();
         neighborTexture.SetPixels32(neighborPixels);
         neighborTexture.Apply();
+        mapContrastDirty = true;
     }
     private void ApplyGlowFromCache(string territoryId, Color32[] targetPixels, Color32 glow, int glowRadius)
     {
@@ -1171,12 +1226,15 @@ public class Map : MonoBehaviour
     }
     private void UpdateNameLabelVisibility()
     {
-        bool visible = currentZoom >= nameLabelShowZoom;
+        bool visible = showNamesAtOverview || currentZoom >= nameLabelShowZoom;
 
         foreach (var label in nameLabels.Values)
         {
-            if (label != null)
+            if (label != null && label.gameObject.activeSelf != visible)
+            {
                 label.gameObject.SetActive(visible);
+                mapContrastDirty = true;
+            }
         }
     }
     public TerritoryData TryGetTerritoryAtScreenPoint(Vector2 screenPoint)
@@ -1239,6 +1297,7 @@ public class Map : MonoBehaviour
         mapRootRect.pivot = new Vector2(0.5f, 0.5f);
         mapRootRect.anchoredPosition = Vector2.zero;
         ClampToViewport();
+        UpdateNameLabelVisibility();
     }
 
     private float GetMinZoomToCoverViewport()
@@ -1371,6 +1430,7 @@ public class Map : MonoBehaviour
         // mapRootRect.pivot = new Vector2(0.5f, 0.5f);
         // SyncVisualLayers();
         ClampToViewport();
+        UpdateNameLabelVisibility();
     }
     private MapPoint GetDefaultPosition(TerritoryData territory)
     {

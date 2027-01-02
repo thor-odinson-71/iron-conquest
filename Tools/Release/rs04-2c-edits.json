@@ -1,0 +1,95 @@
+{
+  "Assets/Scripts/Map.cs": [
+    [
+      "    private Texture2D visibleMapTexture;",
+      "    private Texture2D visibleMapTexture;\n    private MapContrastService mapContrast;\n    private bool mapContrastDirty = true;\n    private Vector2 lastContrastMapSize;",
+      1
+    ],
+    [
+      "        CacheVisibleMapTexture();\n        LoadTerritoryData();",
+      "        CacheVisibleMapTexture();\n        if (visibleMapTexture != null && visibleMapTexture.isReadable)\n        {\n            try { mapContrast = new MapContrastService(visibleMapImage, visibleMapTexture); }\n            catch (UnityException ex) { Debug.LogWarning(\"Map contrast: \" + ex.Message); }\n        }\n        else Debug.LogWarning(\"Map contrast: visible map texture must be readable.\");\n        LoadTerritoryData();",
+      1
+    ],
+    [
+      "        CreateTerritoryUI();\n        // AssignTestOwners();",
+      "        CreateTerritoryUI();\n        mapContrastDirty = true;\n        // AssignTestOwners();",
+      1
+    ],
+    [
+      "            badge.SetColor(playerColor);\n        }\n    }",
+      "            badge.SetColor(playerColor);\n            mapContrastDirty = true;\n        }\n    }",
+      1
+    ],
+    [
+      "                pair.Value.SetName(GameText.Territory(territory));\n        UpdateNameLabelVisibility();",
+      "                pair.Value.SetName(GameText.Territory(territory));\n        mapContrastDirty = true;\n        UpdateNameLabelVisibility();",
+      1
+    ],
+    [
+      "            badge.SetIcon(GetArmySpriteForCount(newCount));\n        }",
+      "            badge.SetIcon(GetArmySpriteForCount(newCount));\n            mapContrastDirty = true;\n        }",
+      1
+    ],
+    [
+      "    private void LateUpdate()\n    {\n        if (selectedTerritoryPreviewTexture == null) return;",
+      "    private void LateUpdate()\n    {\n        RefreshMapContrastIfNeeded();\n        if (selectedTerritoryPreviewTexture == null) return;",
+      1
+    ],
+    [
+      "    private void OnDestroy()\n    {\n        ClearSelectedTerritoryPreview();\n    }",
+      "    private void RefreshMapContrastIfNeeded()\n    {\n        if (mapContrast == null || visibleMapImage == null) return;\n        Vector2 size = visibleMapImage.rectTransform.rect.size;\n        if (!mapContrastDirty && size == lastContrastMapSize) return;\n        if (size.x <= 0f || size.y <= 0f) return;\n\n        // Finish text and HorizontalLayoutGroup sizing before sampling.\n        Canvas.ForceUpdateCanvases();\n        lastContrastMapSize = visibleMapImage.rectTransform.rect.size;\n        mapContrastDirty = false;\n        mapContrast.SetOverlays(neighborOverlay, neighborPixels, highlightOverlay, highlightPixels);\n        foreach (var label in nameLabels.Values)\n            if (label != null) label.ApplyMapContrast(mapContrast);\n        foreach (var badge in armyBadges.Values)\n            if (badge != null) badge.ApplyMapContrast(mapContrast);\n    }\n\n    private void OnDestroy()\n    {\n        ClearSelectedTerritoryPreview();\n    }",
+      1
+    ],
+    [
+      "\n            neighborTexture.Apply();",
+      "\n            neighborTexture.Apply();\n            mapContrastDirty = true;",
+      2
+    ],
+    [
+      "\n        neighborTexture.Apply();",
+      "\n        neighborTexture.Apply();\n        mapContrastDirty = true;",
+      3
+    ],
+    [
+      "\n            highlightTexture.Apply();",
+      "\n            highlightTexture.Apply();\n            mapContrastDirty = true;",
+      1
+    ],
+    [
+      "\n        highlightTexture.Apply();",
+      "\n        highlightTexture.Apply();\n        mapContrastDirty = true;",
+      2
+    ],
+    [
+      "            if (label != null && label.gameObject.activeSelf != visible)\n                label.gameObject.SetActive(visible);",
+      "            if (label != null && label.gameObject.activeSelf != visible)\n            {\n                label.gameObject.SetActive(visible);\n                mapContrastDirty = true;\n            }",
+      1
+    ]
+  ],
+  "Assets/Scripts/TerritoryNameLabelUI.cs": [
+    [
+      "    [SerializeField] private TextMeshProUGUI nameText;",
+      "    [SerializeField] private TextMeshProUGUI nameText;\n    [SerializeField] private Material lightOutlineMaterial;\n    [SerializeField] private Material darkOutlineMaterial;\n\n    public void ApplyMapContrast(MapContrastService service)\n    {\n        if (service != null && nameText != null && nameText.isActiveAndEnabled)\n            service.ApplyText(nameText, lightOutlineMaterial, darkOutlineMaterial);\n    }",
+      1
+    ]
+  ],
+  "Assets/Scripts/TerritoryArmyBadgeUI.cs": [
+    [
+      "    [SerializeField] private Outline armyIconOutline;",
+      "    [SerializeField] private Outline armyIconOutline;\n    private bool adaptiveContrastApplied;\n\n    public void ApplyMapContrast(MapContrastService service)\n    {\n        if (service == null || lightOutlineMaterial == null || darkOutlineMaterial == null) return;\n        adaptiveContrastApplied = true;\n        service.ApplyText(armyText, lightOutlineMaterial, darkOutlineMaterial);\n        service.ApplyIcon(armyIcon, armyIconOutline);\n    }",
+      1
+    ],
+    [
+      "        if (armyText != null)\n            armyText.color = color;\n\n        ApplyContrast(color);",
+      "        // The icon remains player-colored; adaptive digits represent the count,\n        // not ownership. Map refresh will choose their contrast from the background.\n        if (!adaptiveContrastApplied)\n        {\n            if (armyText != null) armyText.color = color;\n            ApplyContrast(color);\n        }",
+      1
+    ]
+  ],
+  "Assets/img/map/world_with_bg.png.meta": [
+    [
+      "  isReadable: 0",
+      "  isReadable: 1",
+      1
+    ]
+  ]
+}

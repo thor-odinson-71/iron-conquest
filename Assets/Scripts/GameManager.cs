@@ -1,4 +1,5 @@
 using UnityEngine;
+using IronConquest.Localization;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using TMPro;
@@ -193,8 +194,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private IsleOfByte.Localization.IAppLocalization languageSubscription;
+
+    private void OnDestroy()
+    {
+        if (languageSubscription != null) languageSubscription.SettingsChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object sender, System.EventArgs args)
+    {
+        map?.RefreshLocalizedNames();
+        RefreshActionUI();
+    }
+
     private void Start()
     {
+        languageSubscription = GameLocalization.Service;
+        languageSubscription.SettingsChanged += OnLanguageChanged;
         SetGameState(GameState.AllocatingArmies);
 
         if (actionButton != null)
@@ -370,12 +386,12 @@ public class GameManager : MonoBehaviour
         catch (System.Exception ex)
         {
             Debug.LogError($"Spielstand konnte nicht gespeichert werden: {ex.Message}");
-            infoPopup?.Show(saveIcon, "Spielstand", "Speichern fehlgeschlagen.", 2f);
+            infoPopup?.Show(saveIcon, GameText.Get("Save.Title"), GameText.Get("Save.Failed"), 2f);
             return;
         }
 
         ResumeGame();
-        infoPopup?.Show(saveIcon, "Spielstand", "Spielstand gespeichert.", 2f);
+        infoPopup?.Show(saveIcon, GameText.Get("Save.Title"), GameText.Get("Save.Success"), 2f);
     }
     public bool HasSavedGame() => GameSaveStore.Exists();
     public void LoadGame()
@@ -391,7 +407,7 @@ public class GameManager : MonoBehaviour
         catch (System.Exception ex)
         {
             Debug.LogError($"Spielstand konnte nicht geladen werden: {ex.Message}");
-            infoPopup?.Show(loadIcon, "Spielstand", "Laden fehlgeschlagen.", 2f);
+            infoPopup?.Show(loadIcon, GameText.Get("Save.Title"), GameText.Get("Save.LoadFailed"), 2f);
             return;
         }
         // Older files include MenuMode. Normalize only the saved gameplay phase.
@@ -403,7 +419,7 @@ public class GameManager : MonoBehaviour
             || (data.gameState & GameState.GameOver) != 0)
         {
             Debug.LogWarning("Spielstand enthält keine ladbare Spielphase.");
-            infoPopup?.Show(loadIcon, "Spielstand", "Spielstand konnte nicht geladen werden.", 2f);
+            infoPopup?.Show(loadIcon, GameText.Get("Save.Title"), GameText.Get("Save.LoadFailed"), 2f);
             return;
         }
 
@@ -433,7 +449,7 @@ public class GameManager : MonoBehaviour
         SetGameState(phase);
         RefreshLoadedGameVisuals();
         Debug.Log("Spielstand geladen.");
-        infoPopup?.Show(loadIcon, "Spielstand", "Spielstand geladen.", 2f);
+        infoPopup?.Show(loadIcon, GameText.Get("Save.Title"), GameText.Get("Save.Loaded"), 2f);
     }
 
     private void RefreshLoadedGameVisuals()
@@ -496,7 +512,7 @@ public class GameManager : MonoBehaviour
         }
 
         selectedRegroupTarget = territory;
-        map.ShowActionPair(selectedRegroupSource, selectedRegroupTarget, "Stationieren", false);
+        map.ShowActionPair(selectedRegroupSource, selectedRegroupTarget, "Phase.Regroup", false);
 
         int min = 1;
         int max = selectedRegroupSource.armyCount - 1;
@@ -557,7 +573,7 @@ public class GameManager : MonoBehaviour
         selectedRegroupSource = null;
         selectedRegroupTarget = null;
 
-        map.ShowActionPair(source, target, $"Stationiert: {moveArmies} Armeen", false);
+        map.ShowActionPair(source, target, "Phase.Moved", false, movedArmies: moveArmies);
 
         SetGameState(GameState.FinishRound);
     }
@@ -632,7 +648,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        map.ShowActionPair(source, target, "Angriff", true, GameHelper.IsAIPlayer());
+        map.ShowActionPair(source, target, "Phase.Attack", true, GameHelper.IsAIPlayer());
         ResolveAttack(source, target);
     }
     private void ResolveAttack(TerritoryData source, TerritoryData target)
@@ -644,8 +660,8 @@ public class GameManager : MonoBehaviour
         modalRoot.Show("RollingDicePanel");
 
         diceRollPanel.Show(
-            source.displayName,
-            target.displayName,
+            GameText.Territory(source),
+            GameText.Territory(target),
             result.attackDice,
             result.defenseDice,
             message,
@@ -688,7 +704,7 @@ public class GameManager : MonoBehaviour
             AudioManager.Instance.PlayClip(SoundEffect.TerritoryCaptured);
             return;
         }
-        map.ShowActionPair(result.source, result.target, "Angriff", true);
+        map.ShowActionPair(result.source, result.target, "Phase.Attack", true);
         if (currentPlayer != null && currentPlayer.controlType == PlayerControlType.AI)
         {
             aiController.IsAIActionPending = true;
@@ -703,35 +719,12 @@ public class GameManager : MonoBehaviour
     private string BuildAttackResultText(AttackRollResult result)
     {
         string attacker = result.source.owner.displayName;
-        string targetName = result.target.displayName;
-
+        string targetName = GameText.Territory(result.target);
         if (result.territoryWillBeConquered)
-            return $"{targetName} wurde von {attacker} erobert.";
-
+            return GameText.Get("Combat.Conquered", targetName, attacker);
         if (result.attackerCanNoLongerAttack)
-            return $"{targetName} hat den Angriff von {attacker} erfolgreich abgewehrt.";
-
-        if (result.targetLosses > result.sourceLosses)
-        {
-            return $"{targetName} verliert {FormatArmyLoss(result.targetLosses)}, während {attacker} nur {FormatArmyLoss(result.sourceLosses)} einbüßt.";
-        }
-
-        if (result.sourceLosses > result.targetLosses)
-        {
-            return $"{targetName} verliert {FormatArmyLoss(result.targetLosses)}, wobei {attacker} {FormatArmyLoss(result.sourceLosses)} eingebüßt hat.";
-        }
-
-        return $"{targetName} und {attacker} verlieren jeweils {FormatArmyLoss(result.sourceLosses)}.";
-    }
-    private string FormatArmyLoss(int count)
-    {
-        if (count <= 0)
-            return "keine Armeen";
-
-        if (count == 1)
-            return "1 Armee";
-
-        return $"{count} Armeen";
+            return GameText.Get("Combat.Repelled", targetName, attacker);
+        return GameText.Get("Combat.Losses", targetName, result.targetLosses, attacker, result.sourceLosses);
     }
     private int[] RollDice(int count)
     {
@@ -782,7 +775,7 @@ public class GameManager : MonoBehaviour
         selectedAttackSource = source;
         selectedAttackTarget = target;
 
-        map.ShowActionPair(source, target, "Nach Eroberung stationieren", false);
+        map.ShowActionPair(source, target, "Phase.PostConquest", false);
 
         if (GameHelper.IsAIPlayer())
         {
@@ -815,7 +808,7 @@ public class GameManager : MonoBehaviour
 
         if (playerDefeated)
         {
-            winAndLostPanel.Show(oldOwner, "Du hast keine Territorien mehr. Alle Armeen wurden vernichtet.",
+            winAndLostPanel.Show(oldOwner, GameText.Get("Result.Eliminated"),
                 () => ResumeAttackAfterConquest(target));
             return;
         }
@@ -851,36 +844,36 @@ public class GameManager : MonoBehaviour
 
         if (HasGameState(GameState.AllocatingArmies))
         {
-            actionButtonText.text = $"Armeen erhalten ({armiesToPlace})";
+            actionButtonText.text = GameText.Get("Action.Receive", armiesToPlace);
         }
         else if (HasGameState(GameState.InitialPlacement))
         {
             int remaining = initialPlacement.Remaining(currentPlayer);
 
-            actionButtonText.text = $"Startarmee setzen ({remaining})";
+            actionButtonText.text = GameText.Get("Action.Initial", remaining);
             actionButton.interactable = false;
 
         }
         else if (HasGameState(GameState.PlacingArmies))
         {
-            actionButtonText.text = $"Platzieren ({armiesToPlace})";
+            actionButtonText.text = GameText.Get("Action.Place", armiesToPlace);
             actionButton.interactable = armiesToPlace <= 0;
         }
         else if (HasGameState(GameState.Attacking))
         {
-            actionButtonText.text = "Angriff beenden";
+            actionButtonText.text = GameText.Get("Action.EndAttack");
         }
         else if (HasGameState(GameState.Regrouping))
         {
-            actionButtonText.text = "Stationieren beenden";
+            actionButtonText.text = GameText.Get("Action.EndRegroup");
         }
         else if (HasGameState(GameState.FinishRound))
         {
-            actionButtonText.text = "Runde beenden";
+            actionButtonText.text = GameText.Get("Action.EndTurn");
         }
         else
         {
-            actionButtonText.text = "Aktion";
+            actionButtonText.text = GameText.Get("Action.Default");
             actionButton.interactable = false;
             actionButton.gameObject.SetActive(false);
         }
@@ -890,7 +883,7 @@ public class GameManager : MonoBehaviour
         {
             actionButton.gameObject.SetActive(true);
             actionButton.interactable = false;
-            actionButtonText.text = "Menü nach Aktion";
+            actionButtonText.text = GameText.Get("Action.MenuPending");
         }
         SetActionIconForCurrentState();
         if (bonusCardButton != null)
@@ -947,7 +940,7 @@ public class GameManager : MonoBehaviour
             Debug.Log($"{player.displayName} erhält +2 Armeen auf {territory.displayName} durch Bonuskarte.");
         }
         if (player.controlType == PlayerControlType.AI)
-            infoPopup.Show(cardTradeIcon, "Bonuskarten einlösen", $"{player.displayName} tauscht Karten ein und erhält {bonus} Armeen.", 2.0f);
+            infoPopup.Show(cardTradeIcon, GameText.Get("Card.Trade"), GameText.Get("Card.TradeResult", player.displayName, bonus), 2.0f);
         Debug.Log($"{player.displayName} tauscht Karten ein und erhält {bonus} Armeen.");
         RefreshActionUI();
         return true;
@@ -1246,8 +1239,8 @@ public class GameManager : MonoBehaviour
         winner.AddState(PlayerState.Won);
         string info = string.Empty;
         if (winner.victoryCondition != null)
-            info = "Dein Auftrag wurde erfüllt.\n\n" + winner.victoryCondition.description;
-        else info = "Du hast die Weltherrschaft errungen.";
+            info = GameText.Get("Result.Mission") + "\n\n" + GameText.Mission(winner.victoryCondition);
+        else info = GameText.Get("Result.World");
 
         winAndLostPanel.Show(winner, info, () =>
         {
@@ -1343,7 +1336,7 @@ public class GameManager : MonoBehaviour
         MissionInfoPanelUI missionPanel = modalRoot.GetModalComponent<MissionInfoPanelUI>("MissionPanel");
 
         if (missionPanel != null)
-            missionPanel.Show(currentPlayer, currentPlayer.victoryCondition.description);
+            missionPanel.Show(currentPlayer, GameText.Mission(currentPlayer.victoryCondition));
     }
     private void ShowMissionForPlayer()
     {
@@ -1354,13 +1347,13 @@ public class GameManager : MonoBehaviour
         {
             // Player currentplayer = GameManager.Instance.CurrentPlayer;
             // string infoText = currentPlayer.victoryCondition != null ?
-            //  currentPlayer.victoryCondition.description :
+            //  GameText.Mission(currentPlayer.victoryCondition) :
             //  "Erringe die Weltherrschaft und erobere alle Gebiete.";
-            // Debug.Log("Mission: " + currentPlayer.victoryCondition != null ? currentPlayer.victoryCondition.description : "Weltherrschaft");
+            // Debug.Log("Mission: " + currentPlayer.victoryCondition != null ? GameText.Mission(currentPlayer.victoryCondition) : "Weltherrschaft");
             string infoText = string.Empty;
             if (currentPlayer.victoryCondition != null)
-                infoText = currentPlayer.victoryCondition.description;
-            else infoText = "Erringe die Weltherrschaft und erobere alle Gebiete.";
+                infoText = GameText.Mission(currentPlayer.victoryCondition);
+            else infoText = GameText.Get("Mission.World");
             missionPanel.Show(currentPlayer, infoText);
         }
     }
@@ -1734,7 +1727,7 @@ public class GameManager : MonoBehaviour
         map.SetTerritoryArmyCount(target.id, target.armyCount);
 
         Debug.Log($"{currentPlayer.displayName} stationiert {moveArmies} Armeen von {source.displayName} nach {target.displayName}.");
-        map.ShowActionPair(source, target, $"Stationiert: {moveArmies} Armeen", false, GameHelper.IsAIPlayer());
+        map.ShowActionPair(source, target, "Phase.Moved", false, GameHelper.IsAIPlayer(), moveArmies);
         if (GameHelper.IsAIPlayer())
             aiRegroupVisibleUntil = Time.unscaledTime + 0.65f;
         SetGameState(GameState.FinishRound);

@@ -1,4 +1,5 @@
 using System;
+using IronConquest.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,11 +46,11 @@ public class WinAndLostPanelUI : MonoBehaviour
         if (headlineText != null)
         {
             if (hasWon)
-                headlineText.text = "Gewonnen";
+                headlineText.text = GameText.Get("Panel.Won");
             else if (isDefeated)
-                headlineText.text = "Verloren";
+                headlineText.text = GameText.Get("Panel.Lost");
             else
-                headlineText.text = "Spielstatus";
+                headlineText.text = GameText.Get("Panel.Status");
         }
 
         if (backgroundImage != null)
@@ -76,7 +77,7 @@ public class WinAndLostPanelUI : MonoBehaviour
     {
         RestoreInfoLayout();
         onConfirmed = confirmCallback;
-        if (headlineText != null) headlineText.text = "Gegner enthüllt";
+        if (headlineText != null) headlineText.text = GameText.Get("Panel.Opponents");
         if (playerNameText != null) playerNameText.text = "";
         if (infoText != null)
         {

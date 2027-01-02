@@ -1,4 +1,5 @@
 using System;
+using IronConquest.Localization;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -42,7 +43,7 @@ public class BonusCardRewardPanelUI : MonoBehaviour
         modalRoot.Show("BonusCardRewardPanel");
 
         if (territoryNameText != null)
-            territoryNameText.text = card.territoryName;
+            territoryNameText.text = card.type == BonusCardType.Wildcard ? GameText.Get("Card.Wild") : GameText.Territory(card.territoryId, card.territoryName);
 
         if (icon != null && GameManager.Instance.bonusCardIconLookup.TryGetValue(card.type, out Sprite sprite))
             icon.sprite = sprite;

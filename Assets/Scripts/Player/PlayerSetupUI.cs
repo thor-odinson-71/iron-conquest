@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using IronConquest.Localization;
 using System.Linq;
 using System;
 using UnityEngine;
@@ -98,7 +99,7 @@ public class PlayerSetupPanelUI : MonoBehaviour
         return new Player
         {
             id = $"player_{index + 1}",
-            displayName = index == 0 ? $"Spieler {index + 1}" : $"KI {index + 1}",
+            displayName = index == 0 ? GameText.Get("Setup.PlayerName", index + 1) : GameText.Get("Setup.AIName", index + 1),
             color = color,
             controlType = index == 0 ? PlayerControlType.Human : PlayerControlType.AI,
             opponentMode = index == 0 ? OpponentMode.Classic : OpponentMode.Hidden
@@ -196,6 +197,9 @@ public class PlayerSetupPanelUI : MonoBehaviour
     }
     private void LoadValuesIntoUI()
     {
+        GameText.Options(victoryModeDropdown, "Settings.Victory.Missions", "Settings.Victory.WorldDomination");
+        GameText.Options(aiDifficultyDropdown, "Settings.Difficulty.Easy", "Settings.Difficulty.Normal",
+            "Settings.Difficulty.Hard", "Settings.Difficulty.Random");
         setupVictoryMode = GameManager.Instance.VictoryMode;
         setupDifficulty = GameManager.Instance.DefaultAIDifficultyMode;
         victoryModeDropdown.SetValueWithoutNotify((int)setupVictoryMode);

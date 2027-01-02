@@ -1,23 +1,25 @@
-# Iron Conquest v1.0.0
+# Iron Conquest v1.1.0
 
-First release candidate of Iron Conquest by Isle of Byte, a turn-based strategy game for two to six local human or AI players.
+First release for the multilingual update.
 
-## Highlights
-- Six distinct AI personalities, with difficulty settings independent of personality.
-- Classic or hidden AI opponent selection.
-- Secret missions and world domination modes.
-- Reinforcement, attack and troop movement phases; continent bonuses and bonus cards.
-- Commander portraits, contextual territory information and focused action highlighting.
-- Save/load and persistent audio preferences.
-- Crown & Compass, a seven-track original orchestral soundtrack, plus original sound effects.
+## What's new
 
-## Platforms
-- Linux x86-64
-- Windows x86-64
+- Six interface languages: German, English, Spanish, French, Italian and Portuguese.
+- Localized menus, settings, game dialogs, missions and territory names.
+- Improved dropdown padding and scrollbars in the parchment-and-gold style.
+- Adaptive contrast for map labels and army markers.
+- Reusable Isle of Byte Localization Core and Unity adapter, bundled for portable source builds.
 
-Extract the entire archive and launch the game executable. Keep the data and runtime files alongside it. The game interface is currently in German. Unity is required for development, not for launching the packaged game.
+The original soundtrack *Crown & Compass*, six AI personalities and local games for up to six human or AI players remain available.
 
-## Licensing
-See LICENSE_SCOPE.md, MEDIA_LICENSE.md, THIRD_PARTY_NOTICES.md and the Licenses directory. The project's own code and media have separate license scopes; third-party components retain their applicable terms. Iron Conquest is independently developed and is not affiliated with or endorsed by Hasbro.
+## Downloads
 
-Before publishing, complete the source and media rights review and run the smoke test on freshly extracted packages on both target platforms.
+- Windows x64: extract the complete ZIP and start the executable.
+- Linux x64: extract the complete ZIP and start the executable (restore execute permission if needed).
+- SHA256SUMS.txt provides checksums for both archives.
+
+## Feedback
+
+Please report language, display or gameplay issues through GitHub Issues, including the operating system and selected language.
+
+Iron Conquest is developed independently by Isle of Byte. See the repository for license scope and third-party notices.

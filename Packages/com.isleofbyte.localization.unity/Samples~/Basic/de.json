@@ -1,0 +1,9 @@
+{
+  "language": "de",
+  "texts": {
+    "Menu.Title": "Lokalisierung",
+    "Menu.Play": "Starten",
+    "Status.Amount": "Betrag: {0:N2}",
+    "Status.Hidden": ""
+  }
+}

@@ -1,0 +1,1 @@
+enum TestState { Active, Inactive }

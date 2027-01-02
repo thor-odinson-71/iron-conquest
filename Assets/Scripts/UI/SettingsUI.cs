@@ -1,4 +1,5 @@
 using System;
+using IronConquest.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +31,8 @@ public class SettiongsUI : MonoBehaviour
             okButton.onClick.AddListener(Confirm);
         }
         BindEvents();
+        SettingsLocalizationUI.Install(this, victoryModeDropdown, aiDifficultyDropdown,
+            masterMuteToggle, musicMuteToggle, sfxMuteToggle);
     }
 
     private void OnEnable()
@@ -98,6 +101,7 @@ public class SettiongsUI : MonoBehaviour
     private void Confirm()
     {
         AudioManager.Instance?.FlushSettings();
+        GameLocalization.FlushSettings();
         GameManager.Instance?.ToggleSettingsPanel();
         onConfirmed?.Invoke();
     }

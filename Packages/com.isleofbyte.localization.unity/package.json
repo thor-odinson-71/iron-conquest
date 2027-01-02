@@ -1,0 +1,22 @@
+{
+  "name": "com.isleofbyte.localization.unity",
+  "version": "0.1.0",
+  "displayName": "Isle of Byte Localization for Unity",
+  "description": "Scene-scoped localization contexts and reactive TextMeshPro bindings.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.ugui": "2.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  },
+  "samples": [
+    {
+      "displayName": "Basic localization",
+      "description": "Two catalogues and a scene setup guide.",
+      "path": "Samples~/Basic"
+    }
+  ],
+  "author": {
+    "name": "Isle of Byte"
+  },
+  "license": "MIT"
+}

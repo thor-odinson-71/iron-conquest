@@ -1,4 +1,5 @@
 using System;
+using IronConquest.Localization;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -108,7 +109,7 @@ public class DiceRollPanelUI : MonoBehaviour
             okButton.gameObject.SetActive(false);
 
         if (titleText != null)
-            titleText.text = $"{attackerName} greift {defenderName} an";
+            titleText.text = GameText.Get("Combat.Title", attackerName, defenderName);
 
         if (resultText != null)
             resultText.text = "";
